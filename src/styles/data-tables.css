@@ -1,0 +1,496 @@
+.cocalculator-data-table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	color: var(--color-main-text);
+	font-size: var(--default-font-size);
+	white-space: normal;
+}
+.cocalculator-data-table :is(th, td) {
+	box-sizing: border-box;
+	height: 44px;
+	padding: 4px 12px;
+	border-block-end: 1px solid var(--color-border);
+	background-color: var(--cocalculator-table-row-background, var(--color-main-background));
+	text-align: start;
+	vertical-align: middle;
+	font-weight: normal;
+	overflow-wrap: anywhere;
+}
+.cocalculator-data-table thead th {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 1;
+	color: var(--color-text-maxcontrast);
+}
+.cocalculator-data-table tbody tr:is(:hover, :focus-within):not(.is-disabled) {
+	--cocalculator-table-row-background: var(--color-background-hover);
+}
+.cocalculator-data-table tbody tr.is-selected {
+	--cocalculator-table-row-background: var(--color-primary-element-light);
+}
+.cocalculator-data-table tbody tr.is-selected:is(:hover, :focus-within) {
+	--cocalculator-table-row-background: var(--color-primary-element-light-hover, var(--color-primary-element-light));
+}
+@media (max-width: 768px) {
+	.cocalculator-data-table :is(th, td) {
+		padding: 6px 6px;
+	}
+	.cocalculator-data-table :is(th, td):first-child {
+		padding-inline-start: 0;
+	}
+	.cocalculator-data-table :is(th, td):last-child {
+		padding-inline-end: 0;
+	}
+}
+
+#cocalculator-app .sheet-overview {
+	container: sheet-overview / inline-size;
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+}
+#cocalculator-app .workspace:has(> .sheet-overview) {
+	box-sizing: border-box;
+	height: 100%;
+	padding-block: var(--app-navigation-padding, 8px) 0;
+	padding-inline: 0;
+}
+#cocalculator-app .sheet-overview-header {
+	display: grid;
+	flex: none;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 8px 12px;
+	padding-inline: 16px;
+	margin-block-end: 12px;
+}
+#cocalculator-app .sheet-overview-actions {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding-inline-start: var(--default-clickable-area);
+}
+#cocalculator-app .sheet-overview-actions [role="heading"] .action-item__menutoggle .button-vue__wrapper {
+	flex-direction: row-reverse;
+}
+#cocalculator-app .sheet-overview-actions [role="heading"] .action-item__menutoggle {
+	--button-padding: var(--button-padding-default) var(--default-grid-baseline);
+}
+#cocalculator-app .sheet-overview-actions .action-item--open .chevron-down-icon {
+	transform: rotate(180deg);
+}
+#cocalculator-app .sheet-overview-tools {
+	flex: 1 1 176px;
+	min-width: 0;
+	max-width: 288px;
+	margin-inline-end: 4px;
+}
+#cocalculator-app .sheet-overview-tools > .input-field {
+	margin-block-start: 0;
+}
+@container sheet-overview (max-width: 640px) {
+	#cocalculator-app .sheet-overview-header {
+		grid-template-columns: minmax(0, 1fr);
+		padding-inline: 8px;
+	}
+}
+/* Only the list scrolls. The toolbar can wrap without a fixed sticky offset. */
+.sheet-overview-list {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding-block-end: 16px;
+}
+/* One row like Files. Hide surplus links from the tab order as the pane narrows. */
+.recent-sheets {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	gap: calc(3 * var(--default-grid-baseline));
+	padding-block: calc(3 * var(--default-grid-baseline));
+	padding-inline: calc(var(--default-clickable-area) + 4 * var(--default-grid-baseline)) calc(6 * var(--default-grid-baseline));
+}
+.recent-sheet-link {
+	container: recent-sheet / inline-size;
+	display: flex;
+	align-items: center;
+	gap: calc(2 * var(--default-grid-baseline));
+	padding: calc(2 * var(--default-grid-baseline)) var(--default-grid-baseline);
+	min-height: var(--default-clickable-area);
+	border-radius: var(--border-radius-element);
+	color: var(--color-main-text);
+	text-decoration: none;
+}
+.recent-sheet-link:is(:hover, :focus-visible) {
+	background: var(--color-background-hover);
+}
+.recent-sheet-link:focus-visible {
+	outline: 2px solid var(--color-main-text);
+	outline-offset: -2px;
+}
+#cocalculator-app .recent-sheet-link.surface-colored {
+	background-color: var(--cocalculator-table-row-background);
+}
+.recent-sheet-details {
+	min-width: 0;
+}
+.recent-sheet-name,
+.recent-sheet-time {
+	display: block;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.recent-sheet-name span,
+.recent-sheet-time {
+	color: var(--color-text-maxcontrast);
+}
+@container recent-sheet (width < 332px) {
+	.recent-sheet-time { font-size: var(--font-size-small, 13px); }
+}
+@container sheet-overview (width < 1440px) {
+	.recent-sheets > :nth-child(n+4) { display: none; }
+}
+@container sheet-overview (width < 1050px) {
+	.recent-sheets > :nth-child(n+3) { display: none; }
+}
+@container sheet-overview (width < 700px) {
+	.recent-sheets > :nth-child(n+2) { display: none; }
+	.recent-sheets { padding: calc(2 * var(--default-grid-baseline)); }
+}
+.sheet-overview-page-end {
+	block-size: 1px;
+}
+.sheet-overview-list tbody :is(a, button) {
+	scroll-margin-block-start: calc(max(44px, var(--default-clickable-area)) + 4px);
+}
+.sheet-overview-table {
+	table-layout: fixed;
+}
+/* Nextcloud resets the cursor on cells and their nested labels. */
+.sheet-overview-table tbody :not(.sheet-overview-menu, .sheet-overview-menu *) {
+	cursor: pointer;
+}
+.sheet-overview-table thead {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 2;
+	background: var(--color-main-background);
+}
+.sheet-overview-table thead th {
+	position: static;
+}
+.sheet-overview-table thead th:has(.sheet-overview-sort) {
+	padding: 0;
+}
+#cocalculator-app .sheet-overview-sort {
+	width: 100%;
+	padding-inline: 12px 0;
+	color: var(--color-text-maxcontrast);
+}
+.sheet-overview-sort .sheet-sort-label {
+	color: var(--color-text-maxcontrast);
+	font-weight: normal;
+}
+.sheet-overview-sort .sheet-sort-arrow {
+	color: var(--color-text-maxcontrast);
+	opacity: 0;
+	transition: opacity var(--animation-quick);
+}
+.sheet-overview-table th[aria-sort] .sheet-sort-arrow,
+.sheet-overview-sort:is(:hover, :focus-visible) .sheet-sort-arrow {
+	opacity: 1;
+}
+.sheet-overview-table .sheet-overview-folder {
+	width: clamp(140px, 18cqi, 240px);
+}
+.sheet-overview-table .sheet-overview-date {
+	width: 172px;
+}
+/* Match Files without adding a border pixel to 44px touch targets. */
+.sheet-overview-table :is(th, td) {
+	padding-block: 0;
+	border-block-end: 0;
+	box-shadow: inset 0 -1px var(--color-border);
+}
+.sheet-overview-table tbody :is(.sheet-overview-folder, .sheet-overview-date),
+.sheet-overview-text .sheet-overview-name,
+.sheet-overview-meta,
+.sheet-overview-tag {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+#cocalculator-app :is(.sheet-overview-table tr, .recent-sheet-link).surface-colored {
+	--cocalculator-table-row-background: color-mix(in srgb, var(--color-main-background) 84%, var(--palette-accent));
+	--color-text-maxcontrast: color-mix(in srgb, var(--color-main-text) 76%, var(--cocalculator-table-row-background));
+}
+#cocalculator-app :is(.sheet-overview-table tr, .recent-sheet-link).surface-colored:is(:hover, :focus-within) {
+	--cocalculator-table-row-background: color-mix(in srgb, var(--color-main-background) 76%, var(--palette-accent));
+}
+.sheet-overview-table tbody :is(.sheet-overview-folder, .sheet-overview-date),
+.sheet-overview-meta {
+	color: var(--color-text-maxcontrast);
+}
+.sheet-overview-table .sheet-overview-link {
+	display: flex;
+	flex: 1 1 0;
+	min-width: 0;
+	align-items: center;
+	gap: 12px;
+	min-height: var(--default-clickable-area);
+	padding-inline: 4px;
+	color: var(--color-main-text);
+	text-decoration: none;
+	border-radius: var(--border-radius-element);
+}
+.sheet-overview-link:focus-visible {
+	outline: 2px solid var(--color-main-text);
+}
+:is(.sheet-overview-link, .recent-sheet-link) .sheet-navigation-icon {
+	flex: none;
+}
+.sheet-overview-text {
+	min-width: 0;
+}
+.sheet-overview-text .sheet-overview-name {
+	display: block;
+	line-height: 20px;
+}
+.sheet-overview-details,
+.sheet-overview-menu,
+.sheet-overview-tags,
+.sheet-overview-statuses {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+}
+.sheet-overview-menu {
+	flex: 0 0 var(--default-clickable-area);
+}
+.sheet-overview-tags {
+	min-width: 0;
+	max-width: min(38%, 300px);
+	gap: 5px;
+}
+.sheet-overview-tag {
+	box-sizing: border-box;
+	height: 32px;
+	padding: 5px 10px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius-pill);
+	color: var(--color-text-maxcontrast);
+	line-height: 20px;
+}
+.sheet-overview-tag.is-colored {
+	border: 2px solid currentColor;
+	color: color-mix(in srgb, var(--tag-color), var(--color-main-text) 40%);
+	color: light-dark(oklch(from var(--tag-color) min(l, 0.5) c h), oklch(from var(--tag-color) max(l, 0.8) c h));
+	line-height: 18px;
+}
+.sheet-overview-tag.is-more {
+	flex: none;
+}
+.sheet-overview-statuses {
+	flex: none;
+	gap: 4px;
+	color: var(--color-text-maxcontrast);
+	line-height: 0;
+}
+.sheet-overview-meta {
+	display: none;
+}
+@media (pointer: coarse) {
+	#cocalculator-app .sheet-overview {
+		--default-clickable-area: 44px;
+	}
+	#cocalculator-app .sheet-overview :is(.sheet-overview-tools, .sheet-overview-menu) button {
+		min-width: 44px;
+		min-height: 44px;
+	}
+}
+@container sheet-overview (max-width: 640px) {
+	/* The sort controls stay available above the single-column mobile list. */
+	.sheet-overview-table {
+		display: block;
+	}
+	.sheet-overview-table thead {
+		display: block;
+	}
+	.sheet-overview-table thead tr {
+		display: flex;
+	}
+	.sheet-overview-table thead th:has(.sheet-overview-sort) {
+		display: flex;
+		align-items: center;
+		width: auto;
+		min-width: 0;
+		flex: 1 1 auto;
+	}
+	.sheet-overview-table tbody {
+		display: table;
+		width: 100%;
+		table-layout: fixed;
+	}
+	#cocalculator-app .sheet-overview-sort {
+		min-width: 0;
+		padding-inline: 4px 0;
+		min-height: 44px;
+	}
+	#cocalculator-app .sheet-overview-sort .button-vue__icon {
+		flex: 0 0 18px;
+		width: 18px;
+		min-width: 18px;
+	}
+	#cocalculator-app .sheet-overview-sort .button-vue__text {
+		white-space: normal;
+		line-height: 1.2;
+	}
+	.sheet-overview-table tbody :is(.sheet-overview-date, .sheet-overview-folder) {
+		display: none;
+	}
+	.sheet-overview-meta {
+		display: block;
+		font-size: var(--font-size-small, 13px);
+		line-height: 18px;
+	}
+}
+@container sheet-overview (max-width: 511px) {
+	.sheet-overview-tags {
+		display: none;
+	}
+}
+
+/* Search and shortcuts share the space to the right of the heading. */
+.sheet-filter-bar,
+.sheet-filter-chips,
+.sheet-filter-label,
+.sheet-filter-submenu {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.sheet-filter-bar {
+	container: sheet-filters / inline-size;
+	justify-content: flex-end;
+	min-width: 0;
+}
+.sheet-filter-bar > * {
+	flex-shrink: 0;
+}
+.sheet-filter-chips {
+	grid-column: 1 / -1;
+	flex-wrap: wrap;
+	justify-content: flex-start;
+	min-width: 0;
+	max-height: min(120px, 20dvh);
+	overflow-y: auto;
+}
+.sheet-filter-chips > * {
+	max-width: 100%;
+}
+.sheet-filter-chips .nc-chip {
+	min-width: 0;
+	max-width: min(100%, 360px);
+}
+.sheet-filter-chips .surface-color-swatch {
+	width: 16px;
+	height: 16px;
+}
+#cocalculator-app .sheet-filter-bar .sheet-filter-active {
+	position: relative;
+}
+#cocalculator-app .sheet-filter-bar .sheet-filter-active::after {
+	content: '';
+	position: absolute;
+	inset-block-start: var(--default-grid-baseline, 4px);
+	inset-inline-end: var(--default-grid-baseline, 4px);
+	width: calc(var(--default-grid-baseline, 4px) * 1.5);
+	height: calc(var(--default-grid-baseline, 4px) * 1.5);
+	border-radius: 50%;
+	background-color: var(--color-primary-element);
+	pointer-events: none;
+}
+.sheet-filter-panel button[aria-pressed="true"] {
+	background: var(--color-primary-element-light);
+	color: var(--color-primary-element-light-text);
+}
+.sheet-filter-panel {
+	display: flex;
+	flex-direction: column;
+	width: min(292px, calc(100vw - 32px));
+	max-height: min(480px, 65dvh);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 4px;
+}
+.sheet-filter-panel > * {
+	flex-shrink: 0;
+}
+.sheet-filter-panel .sheet-filter-status + .sheet-filter-status {
+	margin-block-start: 4px;
+}
+.sheet-filter-panel hr {
+	width: 100%;
+	margin-block: 4px;
+	border: 0;
+	border-block-start: 1px solid var(--color-border);
+}
+.sheet-filter-panel .button-vue__text {
+	flex: 1;
+	min-width: 0;
+}
+.sheet-filter-submenu {
+	justify-content: space-between;
+	text-align: start;
+}
+.sheet-filter-submenu > span:first-child {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.sheet-filter-panel .input-field {
+	margin-block: 8px;
+}
+.sheet-filter-options p,
+.sheet-filter-dates {
+	padding: 12px;
+}
+.sheet-filter-dates {
+	display: grid;
+	gap: 12px;
+}
+.sheet-filter-dates label {
+	display: grid;
+	gap: 4px;
+}
+.sheet-filter-dates input {
+	width: 100%;
+	margin: 0;
+}
+@container sheet-filters (max-width: 680px) {
+	.sheet-filter-bar [data-filter="elements"] { display: none; }
+}
+@container sheet-filters (max-width: 540px) {
+	.sheet-filter-bar [data-filter="modified"] { display: none; }
+}
+@container sheet-filters (max-width: 404px) {
+	.sheet-filter-favorites .sheet-filter-caption { display: none; }
+	#cocalculator-app .sheet-filter-favorites {
+		width: var(--default-clickable-area);
+		padding-inline: 0;
+	}
+}
+@media (pointer: coarse) {
+	#cocalculator-app .sheet-overview-actions button,
+	#cocalculator-app .sheet-filter-bar button,
+	.sheet-filter-panel .button-vue {
+		--default-clickable-area: 44px;
+		min-height: 44px;
+	}
+}

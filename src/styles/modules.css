@@ -1,0 +1,329 @@
+/* Bars span the editor row, matching the width and boundaries of the Tracker. */
+#cocalculator-app .cm-line.line-bar {
+	display: flex;
+	align-items: center;
+	padding-block: 2px;
+	line-height: normal;
+	cursor: default;
+}
+#cocalculator-app .cm-line.line-bar .cm-widgetBuffer {
+	order: 1;
+	flex: 0 0 0;
+	width: 0;
+	height: auto;
+	align-self: stretch;
+	margin: 0;
+	pointer-events: none;
+}
+#cocalculator-app .cm-line.line-bar::before {
+	content: none;
+}
+#cocalculator-app .bar-widget {
+	order: 0;
+	flex: 1 1 auto;
+	display: flex;
+	align-items: center;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	line-height: normal;
+}
+#cocalculator-app .bar-row {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	gap: 8px;
+}
+#cocalculator-app .bar-row-label {
+	flex: 1 1 auto;
+	min-width: 0;
+	position: relative;
+	display: block;
+	height: 32px;
+	min-height: 32px;
+	max-height: 32px;
+	box-sizing: border-box;
+	border-radius: var(--border-radius-element, 8px);
+	background: transparent;
+	border: 0;
+	font: inherit;
+	color: inherit;
+	overflow: hidden;
+	cursor: default;
+	user-select: none;
+}
+/* A gradient stop cannot round only the filled percentage. This layer is the
+   fill; the rest of the label stays clear. */
+#cocalculator-app .bar-row-label::before {
+	content: '';
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: var(--bar-fill, 0%);
+	background: var(--inline-note-color);
+	border-radius: inherit;
+	pointer-events: none;
+}
+/* The fill is the click target. The caption layer only carries the title field,
+   so a click on the empty part falls through and does not open the field. */
+#cocalculator-app .bar-fill-hit {
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: var(--bar-fill, 0%);
+	cursor: pointer;
+}
+#cocalculator-app .bar-caption { pointer-events: none; }
+#cocalculator-app .bar-caption > .bar-title-field { pointer-events: auto; }
+#cocalculator-app .bar-caption,
+#cocalculator-app .bar-caption-track,
+#cocalculator-app .bar-caption-filled {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+	padding-inline: 12px;
+}
+/* Paint the title once per side of the fill. A second copy under the white
+   glyphs reads as a text shadow. */
+#cocalculator-app .bar-caption-track,
+#cocalculator-app .bar-caption-filled {
+	pointer-events: none;
+}
+#cocalculator-app .bar-caption-track {
+	clip-path: inset(0 0 0 var(--bar-fill));
+	color: var(--color-main-text);
+}
+#cocalculator-app .bar-caption-filled {
+	clip-path: inset(0 calc(100% - var(--bar-fill)) 0 0);
+	color: var(--inline-note-foreground, #fff);
+}
+/* Hide the painted title only while its own field is focused. Focus on the
+   edit button must keep the title visible. */
+#cocalculator-app .bar-row:not(.is-readonly) .bar-row-label:has(.bar-title:focus) :is(.bar-caption-track, .bar-caption-filled) {
+	opacity: 0;
+}
+#cocalculator-app .bar-row:not(.is-readonly) .bar-row-label:focus-within > .bar-caption {
+	z-index: 1;
+}
+#cocalculator-app .bar-title-field {
+	display: inline-grid;
+	flex: 0 1 auto;
+	align-items: center;
+	min-width: 2ch;
+	max-width: min(50ch, 100%);
+	height: 28px;
+	position: relative;
+}
+/* Leave room for the edit, add, paragraph and delete buttons that sit just outside the open field. */
+#cocalculator-app .bar-title-field:focus-within {
+	max-width: min(50ch, calc(100% - 132px));
+}
+#cocalculator-app .bar-title-field > .bar-title-measure,
+#cocalculator-app .bar-title-field > .bar-title-filled-text,
+#cocalculator-app .bar-title-field > .bar-title-track-text {
+	grid-area: 1 / 1;
+}
+#cocalculator-app .bar-title-measure,
+#cocalculator-app .bar-title-filled-text,
+#cocalculator-app .bar-title-track-text {
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 0 4px;
+	font: inherit;
+	font-weight: 400;
+	line-height: 28px;
+	text-shadow: none;
+}
+#cocalculator-app .bar-title-measure {
+	visibility: hidden;
+	overflow: hidden;
+	white-space: pre;
+}
+#cocalculator-app .bar-title-filled-text,
+#cocalculator-app .bar-title-track-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+#cocalculator-app .bar-row:not(.is-readonly) :is(.bar-title-filled-text, .bar-title-track-text) {
+	cursor: pointer;
+}
+#cocalculator-app :is(.bar-title-filled-text, .bar-title-track-text).is-placeholder {
+	opacity: 0.72;
+}
+#cocalculator-app .bar-title {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+	height: 28px;
+	min-height: 0;
+	margin: 0;
+	padding: 0 4px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	border: 0;
+	border-radius: var(--border-radius-element, 8px);
+	background: transparent;
+	box-shadow: none;
+	color: transparent;
+	-webkit-text-fill-color: transparent;
+	caret-color: transparent;
+	font: inherit;
+	font-weight: 400;
+	line-height: 28px;
+	text-shadow: none;
+	user-select: text;
+}
+#cocalculator-app .bar-title:not(:read-only) {
+	cursor: pointer;
+}
+#cocalculator-app .bar-title::placeholder {
+	color: transparent;
+	-webkit-text-fill-color: transparent;
+}
+#cocalculator-app .bar-title:focus:not(:read-only) {
+	background: var(--color-main-background);
+	box-shadow: none;
+	color: var(--color-main-text);
+	-webkit-text-fill-color: var(--color-main-text);
+	caret-color: var(--color-main-text);
+	cursor: text;
+	text-shadow: none;
+	z-index: 2;
+}
+#cocalculator-app .bar-title:focus:not(:read-only)::placeholder {
+	color: var(--color-text-maxcontrast);
+	-webkit-text-fill-color: var(--color-text-maxcontrast);
+}
+/* White on the bar while the title is open. The chips match the title field
+   height; the icon then uses the normal text color. */
+#cocalculator-app :is(.bar-settings-btn, .bar-add-btn, .bar-paragraph-btn, .bar-delete-btn) {
+	position: absolute;
+	z-index: 3;
+	inset-block-start: 50%;
+	transform: translateY(-50%);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 28px;
+	min-width: 28px;
+	max-width: 28px;
+	height: 28px;
+	min-height: 28px;
+	max-height: 28px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius-element, 8px);
+	line-height: 1;
+	background: var(--color-main-background);
+	color: var(--color-main-text);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+	cursor: pointer;
+	opacity: 0;
+	pointer-events: none;
+	transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+#cocalculator-app .bar-settings-btn { inset-inline-start: calc(100% + 4px); }
+#cocalculator-app .bar-add-btn { inset-inline-start: calc(100% + 36px); }
+#cocalculator-app .bar-paragraph-btn { inset-inline-start: calc(100% + 68px); }
+#cocalculator-app .bar-delete-btn { inset-inline-start: calc(100% + 100px); }
+#cocalculator-app .bar-title-field:focus-within > :is(.bar-settings-btn, .bar-add-btn, .bar-paragraph-btn, .bar-delete-btn) {
+	opacity: 1;
+	pointer-events: auto;
+}
+#cocalculator-app :is(.bar-settings-btn, .bar-add-btn, .bar-paragraph-btn, .bar-delete-btn):hover {
+	background: color-mix(in srgb, var(--color-primary-element) 14%, var(--color-main-background));
+	color: var(--color-main-text);
+	border-color: var(--color-primary-element);
+}
+/* Core button:focus-visible draws a 4px halo and a text-colored outline with !important. */
+#cocalculator-app .bar-row :is(.bar-settings-btn, .bar-add-btn, .bar-paragraph-btn, .bar-delete-btn):focus,
+#cocalculator-app .bar-row :is(.bar-settings-btn, .bar-add-btn, .bar-paragraph-btn, .bar-delete-btn):focus-visible {
+	border: 0;
+	outline: 2px solid var(--color-primary-element) !important;
+	outline-offset: -2px;
+	box-shadow: none !important;
+	opacity: 1;
+	pointer-events: auto;
+}
+.cocalculator-settings-form { gap: 20px; }
+.element-color-swatch {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 20px;
+	block-size: 20px;
+	border-radius: 50%;
+}
+.bar-fill-slider { width: 100%; margin: 0; accent-color: var(--color-primary-element); }
+.bar-preview-container {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+}
+.bar-preview-container .bar-preview {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+.bar-preview-result {
+	flex: 0 0 auto;
+	max-width: 140px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	padding: 8px 12px;
+	border-radius: var(--border-radius-element, 8px);
+	background: var(--cocalculator-result-background);
+	color: var(--color-main-text);
+	font-size: 14px;
+	font-weight: 500;
+	border: 1px solid var(--color-border);
+}
+.bar-preview { position: relative; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--border-radius-element, 8px); padding: 8px 12px; min-height: 40px; background: var(--color-main-background); color: var(--color-main-text); }
+.bar-preview-fill {
+	position: absolute; inset: 0 auto 0 0; background: var(--inline-note-color);
+	border-radius: inherit;
+}
+.bar-preview-caption {
+	position: absolute; inset: 0; z-index: 1; padding: 8px 12px; overflow: hidden;
+	white-space: nowrap; text-overflow: ellipsis; font-weight: 400; text-shadow: none;
+	clip-path: inset(0 0 0 var(--bar-fill)); pointer-events: none;
+}
+.bar-preview .bar-caption-filled {
+	position: absolute; inset: 0; padding: 8px 12px; overflow: hidden; white-space: nowrap;
+	text-overflow: ellipsis; font-weight: 400; text-shadow: none;
+	clip-path: inset(0 calc(100% - var(--bar-fill)) 0 0);
+	color: var(--inline-note-foreground, #fff); pointer-events: none;
+}
+.bar-error { color: var(--color-error-text, var(--color-main-text)); }
+
+
+/* Stored exchange rates: only the target currency opens the rate dialog. */
+#cocalculator-app .cm-currency-target { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 4px; }
+#cocalculator-app .cm-currency-target:hover {
+	background: color-mix(in srgb, var(--color-primary-element) 8%, transparent);
+	border-radius: var(--border-radius-element, 8px);
+}
+#cocalculator-app .cm-currency-target:focus-visible { outline: 2px solid var(--color-primary-element); outline-offset: 2px; }
+#cocalculator-app .cm-currency-target.currency-stale::after { content: ' ⚠'; font-size: 11px; color: var(--color-warning-text, #986100); }
+#cocalculator-app :not(.cocalculator-settings-panel) > .currency-settings { margin-top: 28px; }
+#cocalculator-app .currency-settings h2 { margin-bottom: 12px; font-size: 20px; }
+#cocalculator-app :not(.cocalculator-currency-card) > .currency-settings p { margin: 8px 0; }
+.currency-rate-details { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; margin: 8px 0; }
+.currency-rate-details dt { color: var(--color-text-maxcontrast); }
+.currency-rate-details dd { margin: 0; overflow-wrap: anywhere; }
+.currency-rate-form .currency-warning { padding: 12px; border-radius: var(--border-radius-large); background: var(--color-warning-hover, #fff1d6); color: var(--color-main-text); }
+@media (max-width: 480px) { .currency-rate-details { grid-template-columns: 1fr; gap: 4px; } .currency-rate-details dd { margin-bottom: 8px; } }
+/* NcDialog's definition-list spacing must not expand this compact rate grid. */
+.cocalculator-note-dialog .currency-rate-form .currency-rate-details > dt,
+.cocalculator-note-dialog .currency-rate-form .currency-rate-details > dd { width: auto; padding: 0; margin: 0; text-align: start; float: none; }

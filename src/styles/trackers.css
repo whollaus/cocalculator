@@ -1,0 +1,1582 @@
+/* Habit Tracker widgets */
+#cocalculator-app .cm-line.line-habit {
+	display: flex;
+	align-items: stretch;
+	padding-block: 4px;
+	line-height: normal;
+	cursor: default;
+}
+#cocalculator-app .cm-line.line-habit .cm-widgetBuffer {
+	order: 1;
+	flex: 0 0 0;
+	width: 0;
+	height: auto;
+	align-self: stretch;
+	margin: 0;
+	pointer-events: none;
+}
+#cocalculator-app .habit-widget {
+	order: 0;
+	display: block;
+	flex: 1 1 auto;
+	width: 100%;
+	max-width: 100%;
+	line-height: normal;
+}
+#cocalculator-app .cocalculator-habit-row {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	border-radius: var(--border-radius-element, 8px);
+	background: transparent;
+	border: 0;
+	outline: none;
+}
+#cocalculator-app .cocalculator-habit-row:hover,
+#cocalculator-app .cocalculator-habit-row:focus,
+#cocalculator-app .cocalculator-habit-row:focus-within,
+#cocalculator-app .cocalculator-habit-row:focus-visible {
+	outline: none;
+	box-shadow: none;
+}
+#cocalculator-app .habit-header-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	width: 100%;
+	min-height: 28px;
+}
+#cocalculator-app .habit-title-wrap {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	flex: 1 1 12rem;
+	min-width: 0;
+}
+#cocalculator-app .habit-icon,
+#cocalculator-app .habit-icon-btn {
+	flex: 0 0 28px;
+	width: 28px;
+	height: 28px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--color-primary-element);
+	margin-inline-start: -4px;
+}
+#cocalculator-app .habit-icon-btn {
+	box-sizing: border-box;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--border-radius-element, 8px);
+	background: transparent;
+	cursor: pointer;
+}
+#cocalculator-app .habit-icon-btn:hover:not(:disabled) {
+	background: transparent;
+}
+#cocalculator-app .habit-icon-btn:focus,
+#cocalculator-app .habit-icon-btn:focus-visible {
+	outline: 2px solid var(--color-primary-element) !important;
+	outline-offset: -2px;
+	box-shadow: none !important;
+}
+#cocalculator-app .habit-title-field {
+	display: inline-grid;
+	flex: 0 1 auto;
+	align-items: center;
+	min-width: 2ch;
+	max-width: min(48ch, calc(100% - 40px));
+	height: 28px;
+}
+#cocalculator-app .habit-title-field > .habit-title-measure {
+	grid-area: 1 / 1;
+}
+#cocalculator-app .habit-title-measure {
+	visibility: hidden;
+	overflow: hidden;
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 0 4px;
+	white-space: pre;
+	font: inherit;
+	font-weight: 400;
+	line-height: 28px;
+}
+#cocalculator-app .habit-title {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+	height: 28px;
+	min-height: 0;
+	max-height: 28px;
+	margin: 0;
+	padding: 0 4px;
+	overflow: hidden;
+	border: 0;
+	border-radius: var(--border-radius-element, 8px);
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	font-weight: 400;
+	line-height: 28px;
+	transition: background-color var(--animation-quick, 100ms) ease;
+}
+#cocalculator-app .habit-title:not(:read-only),
+#cocalculator-app .habit-title:not(:read-only)::placeholder {
+	cursor: pointer;
+}
+#cocalculator-app .habit-title::placeholder {
+	color: var(--color-text-maxcontrast);
+}
+#cocalculator-app .habit-title:focus:not(:read-only) {
+	background: var(--color-main-background);
+	box-shadow: none;
+	color: var(--color-main-text);
+	caret-color: var(--color-main-text);
+	cursor: text;
+}
+#cocalculator-app .habit-title:focus:not(:read-only)::placeholder {
+	color: var(--color-text-maxcontrast);
+}
+#cocalculator-app .habit-title:read-only {
+	cursor: default;
+}
+/* Settings, plus, paragraph and delete stay collapsed until the title is open. */
+#cocalculator-app .habit-title-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	flex: 0 0 auto;
+	width: 0;
+	min-width: 0;
+	margin-inline-start: -4px;
+	overflow: hidden;
+	opacity: 0;
+	pointer-events: none;
+}
+#cocalculator-app .habit-title-field:focus-within ~ .habit-title-actions,
+#cocalculator-app .habit-title-actions:focus-within {
+	width: auto;
+	margin-inline-start: 0;
+	overflow: visible;
+	opacity: 1;
+	pointer-events: auto;
+}
+#cocalculator-app :is(.habit-settings-btn, .habit-info-btn, .habit-add-btn, .habit-paragraph-btn, .habit-delete-btn) {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 28px;
+	min-width: 28px;
+	height: 28px;
+	min-height: 28px;
+	max-height: 28px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--border-radius-element, 8px);
+	background: transparent;
+	color: var(--color-main-text);
+	cursor: pointer;
+	transition: background-color 120ms ease, color 120ms ease;
+}
+#cocalculator-app .cocalculator-habit-row :is(.habit-settings-btn, .habit-info-btn, .habit-add-btn, .habit-paragraph-btn, .habit-delete-btn):hover {
+	background: color-mix(in srgb, var(--color-primary-element) 14%, transparent);
+	color: var(--color-main-text);
+}
+#cocalculator-app .cocalculator-habit-row :is(.habit-settings-btn, .habit-info-btn, .habit-add-btn, .habit-paragraph-btn, .habit-delete-btn):focus,
+#cocalculator-app .cocalculator-habit-row :is(.habit-settings-btn, .habit-info-btn, .habit-add-btn, .habit-paragraph-btn, .habit-delete-btn):focus-visible {
+	outline: 2px solid var(--color-primary-element) !important;
+	outline-offset: -2px;
+	box-shadow: none !important;
+}
+#cocalculator-app .habit-header-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	flex: 0 0 auto;
+	max-width: 100%;
+}
+#cocalculator-app .habit-header-actions:empty { display: none; }
+#cocalculator-app .habit-target-badge {
+	position: relative;
+	overflow: hidden;
+	display: inline-flex;
+	align-items: center;
+	font-size: 11px;
+	font-weight: normal;
+	color: var(--color-text-maxcontrast);
+	padding: 2px 8px;
+	border-radius: var(--border-radius-pill, 9999px);
+	background: color-mix(in srgb, var(--color-main-text) 5%, transparent);
+	border: 1px solid var(--color-border, rgba(127, 127, 127, 0.2));
+	white-space: normal;
+	cursor: default;
+	user-select: none;
+}
+#cocalculator-app .habit-target-progress-fill {
+	position: absolute;
+	inset: 0;
+	right: auto;
+	background: color-mix(in srgb, var(--color-primary-element) 18%, transparent);
+	border-radius: inherit;
+	transition: width 240ms ease;
+	pointer-events: none;
+	z-index: 0;
+}
+#cocalculator-app .habit-target-badge.is-target-met {
+	color: var(--color-primary-element);
+	background: color-mix(in srgb, var(--color-primary-element) 12%, transparent);
+	border: 0;
+}
+#cocalculator-app .habit-target-badge.is-target-met .habit-target-progress-fill {
+	background: color-mix(in srgb, var(--color-success, #2d7d46) 24%, transparent);
+}
+#cocalculator-app .habit-target-content {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+#cocalculator-app .timer-total,
+#cocalculator-app .counter-value {
+	--font-weight-element: normal;
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	height: 28px;
+	min-height: 28px;
+	max-height: 28px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: inherit;
+	font-weight: normal;
+	line-height: 1;
+	color: var(--cocalculator-line-number-color);
+	margin: 0;
+	padding: 0 8px;
+	border: 0;
+	border-radius: var(--border-radius-pill, 9999px);
+	background: var(--cocalculator-header-background);
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+	transition: background-color 120ms ease, color 120ms ease;
+}
+#cocalculator-app button.timer-total {
+	cursor: pointer;
+}
+#cocalculator-app button.timer-total:disabled {
+	cursor: default;
+}
+#cocalculator-app button.timer-total:focus,
+#cocalculator-app button.timer-total:focus-visible {
+	outline: 2px solid var(--color-primary-element) !important;
+	outline-offset: -2px;
+	box-shadow: none !important;
+}
+#cocalculator-app .habit-streak-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--color-text-warning, var(--color-main-text));
+	padding: 2px 8px;
+	border-radius: var(--border-radius-pill, 9999px);
+	background: color-mix(in srgb, var(--color-element-warning) 12%, transparent);
+	border: 1px solid color-mix(in srgb, var(--color-element-warning) 30%, transparent);
+	white-space: nowrap;
+}
+#cocalculator-app .habit-fire-icon {
+	color: var(--color-text-warning, var(--color-main-text));
+}
+#cocalculator-app .habit-range-label {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--color-text-maxcontrast);
+	padding: 2px 8px;
+	border-radius: var(--border-radius-pill, 9999px);
+	background: color-mix(in srgb, var(--color-main-text) 5%, transparent);
+	white-space: nowrap;
+}
+#cocalculator-app button.habit-jump-today-btn,
+#cocalculator-app .habit-jump-today-btn {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 4px !important;
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	line-height: 1 !important;
+	min-height: 0 !important;
+	max-height: 20px !important;
+	height: 20px !important;
+	padding: 2px 8px !important;
+	margin: 0 !important;
+	border-radius: var(--border-radius-pill, 12px) !important;
+	background: color-mix(in srgb, var(--color-primary-element) 12%, transparent) !important;
+	border: 1px solid color-mix(in srgb, var(--color-primary-element) 30%, transparent) !important;
+	color: var(--color-primary-element) !important;
+	cursor: pointer !important;
+	transition: all 120ms ease;
+	white-space: nowrap !important;
+	box-sizing: border-box !important;
+	box-shadow: none !important;
+	outline: none !important;
+}
+#cocalculator-app button.habit-jump-today-btn:hover,
+#cocalculator-app .habit-jump-today-btn:hover {
+	background: color-mix(in srgb, var(--color-primary-element) 22%, transparent) !important;
+	border-color: color-mix(in srgb, var(--color-primary-element) 50%, transparent) !important;
+	color: var(--color-primary-element) !important;
+}
+#cocalculator-app .habit-action-btn {
+	width: 28px;
+	height: 28px;
+	min-height: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 0;
+	border-radius: var(--border-radius-element, 8px);
+	background: transparent;
+	color: var(--color-text-maxcontrast);
+	cursor: pointer;
+	transition: background-color 120ms ease, color 120ms ease;
+}
+#cocalculator-app .habit-action-btn:hover:not(:disabled) {
+	background: color-mix(in srgb, var(--color-primary-element) 14%, transparent);
+}
+#cocalculator-app .habit-days-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-inline-start: 0;
+	padding-top: 4px;
+	padding-bottom: 4px;
+	width: 100%;
+	overflow: visible;
+}
+#cocalculator-app .habit-days-row.is-count-mode {
+	overflow: visible;
+}
+#cocalculator-app .habit-strip-pager {
+	flex: 0 0 28px;
+	width: 28px;
+	height: 28px;
+	min-height: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: none;
+	border-radius: var(--border-radius-element, 8px);
+	background: transparent;
+	color: var(--color-text-maxcontrast);
+	cursor: pointer;
+	margin: 0;
+	padding: 0;
+	transition: background-color 120ms ease, color 120ms ease;
+}
+#cocalculator-app .habit-strip-pager:hover:not(:disabled) {
+	background: color-mix(in srgb, var(--color-primary-element) 14%, transparent);
+}
+/* The day row clips anything outside the arrows, so the focus ring stays inside the button. */
+#cocalculator-app .habit-strip-pager:focus,
+#cocalculator-app .habit-strip-pager:focus-visible {
+	outline: 2px solid var(--color-primary-element) !important;
+	outline-offset: -2px;
+	box-shadow: none !important;
+}
+#cocalculator-app .habit-strip-grid {
+	--habit-week-gap: 8px;
+	--habit-week-padding-x: 3px;
+	display: flex;
+	align-items: stretch;
+	gap: var(--habit-week-gap);
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: visible;
+	margin-inline-start: 0;
+}
+#cocalculator-app .habit-week-group {
+	position: relative;
+	flex: var(--habit-week-days, 1) 1 calc(var(--habit-week-days, 1) * 38px + 2 * var(--habit-week-padding-x, 3px));
+	min-width: calc(var(--habit-week-days, 1) * 38px + 2 * var(--habit-week-padding-x, 3px));
+	max-width: calc(var(--habit-week-days, 1) * 52px + 2 * var(--habit-week-padding-x, 3px));
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 4px;
+	padding: 4px var(--habit-week-padding-x) 8px;
+	border-radius: 8px;
+	box-sizing: border-box;
+	transition: background-color 220ms ease;
+}
+#cocalculator-app .habit-week-group:hover {
+	background: color-mix(in srgb, var(--color-primary-element) 8%, transparent);
+	transition: background-color 240ms ease 70ms;
+}
+#cocalculator-app .habit-week-group.is-open {
+	background: color-mix(in srgb, var(--color-primary-element) 8%, transparent);
+	transition: none;
+}
+#cocalculator-app .habit-week-days {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0;
+}
+#cocalculator-app .habit-week-group:not(:last-child) .habit-week-days::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	right: calc(-1 * (var(--habit-week-gap, 8px) / 2 + var(--habit-week-padding-x, 3px)) - 0.5px);
+	width: 1px;
+	height: 42px;
+	background: color-mix(in srgb, var(--color-main-text) 18%, transparent);
+	border-radius: 1px;
+	pointer-events: none;
+	z-index: 2;
+}
+#cocalculator-app .habit-week-footer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	padding: 2px 2px 0;
+	box-sizing: border-box;
+}
+#cocalculator-app .habit-week-bracket {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-width: 0;
+	gap: 4px;
+}
+#cocalculator-app .habit-week-footer.is-single-day .habit-week-bracket {
+	gap: 2px;
+}
+#cocalculator-app .habit-week-footer.is-single-day .habit-week-badge-btn {
+	padding: 0 4px;
+}
+#cocalculator-app .habit-bracket-line {
+	flex: 1 1 0;
+	height: 1px;
+	background: color-mix(in srgb, var(--color-primary-element) 35%, var(--color-border));
+	transition: background-color 220ms ease;
+}
+#cocalculator-app .habit-week-group:hover .habit-bracket-line {
+	background: var(--color-primary-element);
+	transition: background-color 240ms ease 70ms;
+}
+#cocalculator-app .habit-week-group.is-open .habit-bracket-line {
+	background: var(--color-primary-element);
+	transition: none;
+}
+#cocalculator-app .habit-week-badge-btn {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 1;
+	height: 18px;
+	min-height: 18px;
+	max-height: 18px;
+	padding: 0 8px;
+	margin: 0;
+	border-radius: var(--border-radius-pill, 9999px);
+	border: 1px solid color-mix(in srgb, var(--color-primary-element) 40%, var(--color-border));
+	background: var(--color-main-background);
+	color: var(--color-text-maxcontrast);
+	cursor: pointer;
+	white-space: nowrap;
+	box-sizing: border-box;
+	transition: all 140ms ease;
+}
+#cocalculator-app .habit-week-badge-btn:hover {
+	background: var(--color-primary-element);
+	color: var(--color-primary-element-text, #fff);
+	border-color: var(--color-primary-element);
+	box-shadow: 0 2px 8px color-mix(in srgb, var(--color-primary-element) 35%, transparent);
+	transform: translateY(-1px);
+}
+#cocalculator-app .habit-week-badge-btn:hover .habit-week-badge-check {
+	color: var(--color-primary-element-text, #fff);
+}
+#cocalculator-app .habit-week-badge-btn:active {
+	transform: translateY(0);
+	box-shadow: 0 1px 3px color-mix(in srgb, var(--color-primary-element) 25%, transparent);
+}
+#cocalculator-app .habit-week-badge-btn.is-active,
+#cocalculator-app .habit-week-group.is-open .habit-week-badge-btn {
+	background: var(--color-primary-element);
+	color: var(--color-primary-element-text, #fff);
+	border-color: var(--color-primary-element);
+	box-shadow: 0 2px 8px color-mix(in srgb, var(--color-primary-element) 35%, transparent);
+}
+#cocalculator-app .habit-week-badge-btn.is-active .habit-week-badge-check,
+#cocalculator-app .habit-week-group.is-open .habit-week-badge-btn .habit-week-badge-check {
+	color: var(--color-primary-element-text, #fff);
+}
+#cocalculator-app .habit-week-group:hover .habit-week-badge-btn:not(:hover):not(.is-active) {
+	border-color: color-mix(in srgb, var(--color-primary-element) 65%, var(--color-border));
+	color: var(--color-primary-element);
+	background: color-mix(in srgb, var(--color-primary-element) 8%, var(--color-main-background));
+}
+#cocalculator-app .habit-week-badge-btn.is-target-met:not(:hover):not(.is-active) {
+	border-color: color-mix(in srgb, var(--color-primary-element) 50%, var(--color-border));
+	background: color-mix(in srgb, var(--color-primary-element) 12%, var(--color-main-background));
+}
+#cocalculator-app .habit-week-badge-check {
+	font-size: 10px;
+	font-weight: 800;
+	color: var(--color-primary-element);
+}
+@keyframes habit-popover-appear {
+	from {
+		opacity: 0;
+		transform: translate(-50%, 4px) scale(0.97);
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, 0) scale(1);
+	}
+}
+#cocalculator-app .habit-week-popover {
+	position: absolute;
+	bottom: calc(100% + 8px);
+	left: 50%;
+	transform: translateX(-50%);
+	width: max-content;
+	min-width: 270px;
+	max-width: 380px;
+	padding: 12px 16px;
+	border-radius: 8px;
+	background: var(--color-main-background, #fff);
+	border: 1.5px solid var(--color-primary-element);
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+	z-index: 100;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	font-size: 11px;
+	text-align: left;
+	box-sizing: border-box;
+	animation: habit-popover-appear 140ms ease-out forwards;
+}
+#cocalculator-app .habit-week-popover-header {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	border-bottom: 1px solid var(--color-border, rgba(127, 127, 127, 0.2));
+	padding-bottom: 8px;
+}
+#cocalculator-app .habit-week-popover-title {
+	font-weight: 700;
+	font-size: 12px;
+	color: var(--color-main-text);
+}
+#cocalculator-app .habit-week-popover-range {
+	font-size: 11px;
+	color: var(--color-text-maxcontrast);
+}
+#cocalculator-app .habit-week-popover-body {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+#cocalculator-app .habit-week-popover-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 20px;
+}
+#cocalculator-app .habit-week-popover-label {
+	color: var(--color-text-maxcontrast);
+	font-size: 11px;
+	white-space: nowrap;
+	flex: 0 0 auto;
+}
+#cocalculator-app .habit-week-popover-val {
+	font-weight: 600;
+	color: var(--color-main-text);
+	font-variant-numeric: tabular-nums;
+	font-size: 11.5px;
+	white-space: nowrap;
+	text-align: right;
+	flex: 1 1 auto;
+}
+#cocalculator-app .habit-week-popover-val.is-met {
+	color: var(--color-primary-element);
+}
+#cocalculator-app .habit-week-popover::before {
+	content: '';
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	border-width: 6px;
+	border-style: solid;
+	border-color: var(--color-primary-element) transparent transparent transparent;
+}
+#cocalculator-app .habit-week-popover::after {
+	content: '';
+	position: absolute;
+	top: calc(100% - 1.5px);
+	left: 50%;
+	transform: translateX(-50%);
+	border-width: 5px;
+	border-style: solid;
+	border-color: var(--color-main-background, #fff) transparent transparent transparent;
+}
+#cocalculator-app .habit-day-col {
+	position: relative;
+	flex: 1 1 38px;
+	min-width: 38px;
+	max-width: 52px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 8px 0;
+	border-radius: 0;
+	transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+#cocalculator-app .habit-day-col.is-today:not(.is-streak-met) {
+	border-radius: 6px;
+}
+#cocalculator-app .habit-day-col.is-streak-met {
+	background: color-mix(in srgb, var(--color-primary-element) 11%, transparent);
+	border-radius: 0;
+}
+#cocalculator-app .habit-day-col.is-streak-bridge-next::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 100%;
+	width: calc(var(--habit-week-gap, 8px) + 2 * var(--habit-week-padding-x, 3px));
+	background: color-mix(in srgb, var(--color-primary-element) 11%, transparent);
+	pointer-events: none;
+	z-index: 0;
+}
+#cocalculator-app .habit-day-col.is-streak-start {
+	border-top-left-radius: 6px;
+	border-bottom-left-radius: 6px;
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+#cocalculator-app .habit-day-col.is-streak-end {
+	border-top-right-radius: 6px;
+	border-bottom-right-radius: 6px;
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+#cocalculator-app .habit-day-col.is-streak-single {
+	border-radius: 6px;
+}
+#cocalculator-app .habit-day-col.is-streak-middle {
+	border-radius: 0;
+}
+#cocalculator-app .habit-day-col.is-streak-met.is-today {
+	background: color-mix(in srgb, var(--color-primary-element) 11%, transparent);
+	box-shadow: none;
+}
+#cocalculator-app .habit-day-col.is-streak-met .habit-day-name {
+	color: var(--color-primary-element);
+	font-weight: 700;
+}
+#cocalculator-app .habit-day-col.is-future {
+	opacity: 0.85;
+}
+#cocalculator-app .habit-day-col.is-future:hover {
+	opacity: 1;
+}
+#cocalculator-app .habit-day-name {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--color-text-maxcontrast);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+#cocalculator-app .habit-day-col.is-today:not(.is-streak-met) .habit-day-name {
+	font-weight: 700;
+}
+#cocalculator-app .habit-day-box-wrap {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	flex: 0 0 30px;
+}
+#cocalculator-app .habit-count-box-wrap {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	flex: 0 0 32px;
+}
+#cocalculator-app .habit-day-check {
+	width: 30px;
+	height: 30px;
+	min-height: 0 !important;
+	box-sizing: border-box !important;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 1.5px solid var(--color-border, rgba(127, 127, 127, 0.3));
+	border-radius: 6px;
+	background: var(--color-main-background);
+	color: transparent;
+	cursor: pointer;
+	transition: all 120ms ease;
+	margin: 0;
+	padding: 0;
+}
+#cocalculator-app .habit-day-check.is-editing {
+	opacity: 0;
+	pointer-events: none;
+}
+:is(#cocalculator-app, .cocalculator-habit-month-modal) .habit-day-inline-input {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 50;
+	width: 30px;
+	height: 30px !important;
+	min-height: 0 !important;
+	max-height: 30px !important;
+	min-width: 30px !important;
+	max-width: 110px !important;
+	box-sizing: border-box !important;
+	padding: 0 2px !important;
+	margin: 0 !important;
+	border: 1.5px solid var(--color-main-text) !important;
+	border-radius: 6px !important;
+	background: var(--color-main-background, #fff) !important;
+	color: var(--color-main-text) !important;
+	font-family: inherit;
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	line-height: 27px !important;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+	outline: none !important;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22) !important;
+	field-sizing: normal !important;
+	transition: width 60ms ease;
+}
+:is(#cocalculator-app, .cocalculator-habit-month-modal) .habit-day-inline-input:focus {
+	border-color: var(--color-main-text) !important;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--color-main-text) !important;
+}
+#cocalculator-app .habit-count-box-wrap .habit-day-inline-input {
+	width: 32px;
+	height: 32px !important;
+	min-height: 0 !important;
+	max-height: 32px !important;
+	min-width: 32px !important;
+	line-height: 29px !important;
+}
+#cocalculator-app .habit-day-col.is-streak-met .habit-day-check:not(.is-checked) {
+	border-color: var(--color-primary-element);
+}
+#cocalculator-app .habit-day-check.is-checked {
+	background: var(--color-primary-element);
+	border-color: var(--color-primary-element);
+	color: var(--color-primary-element-text, #ffffff);
+}
+#cocalculator-app .habit-day-check.is-checked .habit-check-icon {
+	color: var(--color-primary-element-text, #ffffff);
+	fill: var(--color-primary-element-text, #ffffff);
+}
+#cocalculator-app .habit-day-check.is-checked .habit-day-val {
+	color: var(--color-primary-element-text, #ffffff);
+}
+#cocalculator-app .habit-day-check.is-today:not(.is-checked) {
+	background: color-mix(in srgb, var(--color-primary-element) 18%, var(--color-main-background, #ffffff));
+	border-color: color-mix(in srgb, var(--color-primary-element) 38%, var(--color-border, rgba(127, 127, 127, 0.4)));
+	box-shadow: none;
+}
+#cocalculator-app .habit-day-col.is-streak-met .habit-day-check.is-today:not(.is-checked) {
+	background: color-mix(in srgb, var(--color-primary-element) 22%, var(--color-main-background, #ffffff));
+	border-color: var(--color-primary-element);
+	box-shadow: none;
+}
+#cocalculator-app .habit-target-status {
+	font-weight: 700;
+	color: inherit;
+}
+/* Habit settings dialog styles */
+.cocalculator-habit-modal .cocalculator-habit-form {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+.cocalculator-habit-modal .habit-option-group,
+.cocalculator-habit-modal .habit-target-section {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.cocalculator-habit-modal .habit-group-title {
+	font-size: var(--font-size);
+	font-weight: var(--font-weight-element, 500);
+	color: var(--color-main-text);
+	margin: 0;
+}
+.cocalculator-habit-modal .habit-option-cards {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 12px;
+	margin-block-start: 4px;
+}
+@media (max-width: 540px) {
+	.cocalculator-habit-modal .habit-option-cards {
+		grid-template-columns: 1fr;
+	}
+}
+.cocalculator-habit-modal .habit-option-card {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 12px 16px;
+	border: 2px solid var(--color-border);
+	border-radius: var(--border-radius-large);
+	background: var(--color-main-background);
+	cursor: pointer;
+	user-select: none;
+	outline: none;
+	transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+.cocalculator-habit-modal .habit-option-card:hover {
+	background: color-mix(in srgb, var(--color-primary-element) 8%, transparent);
+	border-color: color-mix(in srgb, var(--color-primary-element) 40%, var(--color-border));
+}
+.cocalculator-habit-modal .habit-option-card:focus-visible,
+.cocalculator-habit-modal .habit-option-card.is-selected {
+	border-color: var(--color-primary-element);
+	background: var(--color-primary-element-light);
+	outline: none !important;
+	box-shadow: 0 0 0 1px var(--color-primary-element) !important;
+}
+.cocalculator-habit-modal .habit-card-radio-circle {
+	box-sizing: border-box;
+	width: 18px;
+	height: 18px;
+	min-width: 18px;
+	min-height: 18px;
+	border-radius: 50%;
+	border: 2px solid var(--color-border);
+	background: var(--color-main-background);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 18px;
+	margin-block-start: 2px;
+	transition: border-color 140ms ease, background-color 140ms ease;
+}
+.cocalculator-habit-modal .habit-option-card:hover .habit-card-radio-circle:not(.is-active) {
+	border-color: color-mix(in srgb, var(--color-primary-element) 50%, var(--color-border));
+}
+.cocalculator-habit-modal .habit-card-radio-circle.is-active {
+	border-color: var(--color-primary-element);
+}
+.cocalculator-habit-modal .habit-card-radio-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: transparent;
+	transition: background-color 140ms ease;
+}
+.cocalculator-habit-modal .habit-card-radio-circle.is-active .habit-card-radio-dot {
+	background: var(--color-primary-element);
+}
+.cocalculator-habit-modal .habit-card-content {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.cocalculator-habit-modal .habit-card-heading {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	line-height: 1.4;
+}
+.cocalculator-habit-modal .habit-card-icon {
+	color: var(--color-primary-element);
+	flex-shrink: 0;
+	transition: color 140ms ease;
+}
+.cocalculator-habit-modal .habit-card-title {
+	font-size: var(--font-size);
+	font-weight: var(--font-weight-element, 500);
+	color: var(--color-main-text);
+	line-height: 1.4;
+}
+.cocalculator-habit-modal .habit-card-desc {
+	font-size: var(--font-size);
+	color: var(--color-text-maxcontrast);
+	line-height: 1.4;
+}
+.cocalculator-habit-modal .habit-target-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	align-items: start;
+	margin-block-start: 4px;
+}
+@media (max-width: 540px) {
+	.cocalculator-habit-modal .habit-target-grid {
+		grid-template-columns: 1fr;
+	}
+}
+.cocalculator-habit-modal .habit-custom-days-wrap {
+	margin-block-start: 4px;
+}
+.cocalculator-habit-modal .habit-target-error {
+	margin: 2px 0 0 0;
+	padding: 8px 12px;
+	border-radius: var(--border-radius-element, 8px);
+	background: color-mix(in srgb, var(--color-error-text, var(--color-error, #d2322d)) 10%, var(--color-main-background));
+	border: 1px solid color-mix(in srgb, var(--color-error-text, var(--color-error, #d2322d)) 30%, transparent);
+	color: var(--color-error-text, var(--color-error, #d2322d));
+	font-size: 12.5px;
+	line-height: 1.4;
+	font-weight: 500;
+}
+.cocalculator-habit-modal .habit-target-summary {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	color: var(--color-text-maxcontrast);
+}
+.cocalculator-habit-modal .habit-unit-wrapper {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+.cocalculator-habit-modal .habit-unit-container {
+	display: flex;
+	width: 100%;
+}
+.cocalculator-habit-modal .habit-unit-container.is-custom {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	align-items: start;
+}
+@media (max-width: 540px) {
+	.cocalculator-habit-modal .habit-unit-container.is-custom {
+		grid-template-columns: 1fr;
+	}
+}
+.cocalculator-habit-modal .habit-unit-select-field {
+	width: 100%;
+}
+.cocalculator-habit-modal .habit-unit-container.is-custom .habit-unit-select-field {
+	grid-column: 1 / -1;
+}
+#cocalculator-app .habit-day-date {
+	font-size: 10px;
+	color: var(--color-text-maxcontrast);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+#cocalculator-app .habit-day-date.is-first-of-month {
+	font-weight: 700;
+	color: var(--color-main-text);
+}
+#cocalculator-app .habit-day-col.is-today .habit-day-date {
+	font-weight: 700;
+}
+#cocalculator-app .habit-day-val {
+	font-size: 11px;
+	font-weight: 600;
+	color: inherit;
+}
+#cocalculator-app .habit-day-val.is-medium {
+	font-size: 10px;
+}
+#cocalculator-app .habit-day-val.is-long {
+	font-size: 9px;
+	letter-spacing: -0.02em;
+}
+#cocalculator-app .habit-count-grid {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-inline-start: 0;
+	padding: 4px 2px;
+}
+#cocalculator-app .habit-count-check {
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	position: relative;
+}
+#cocalculator-app .habit-count-num {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--color-text-maxcontrast);
+}
+#cocalculator-app .habit-count-num-hover {
+	display: none;
+}
+#cocalculator-app .habit-count-check:hover .habit-count-val-default {
+	display: none !important;
+}
+#cocalculator-app .habit-count-check:hover .habit-count-num-hover {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--color-primary-element);
+}
+#cocalculator-app .habit-count-check.is-checked:hover .habit-count-icon-default {
+	display: none !important;
+}
+#cocalculator-app .habit-count-check.is-checked:hover .habit-count-num-hover {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--color-primary-element-text, #ffffff) !important;
+}
+#cocalculator-app .habit-count-check .habit-day-val.is-empty {
+	font-size: 11px;
+	font-weight: 500;
+	color: var(--color-text-maxcontrast);
+	opacity: 0.55;
+}
+#cocalculator-app .habit-add-count-btn {
+	width: 32px;
+	height: 32px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 1.5px dashed var(--color-border);
+	border-radius: 6px;
+	background: transparent;
+	color: var(--color-text-maxcontrast);
+	cursor: pointer;
+	transition: all 120ms ease;
+}
+#cocalculator-app .habit-add-count-btn:hover {
+	border-color: var(--color-primary-element);
+	color: var(--color-primary-element);
+	background: color-mix(in srgb, var(--color-primary-element) 10%, transparent);
+}
+
+/* Habit Month View Dialog */
+@media (min-width: 769px) {
+	.cocalculator-habit-month-modal .modal-container {
+		max-width: min(480px, calc(100vw - 32px)) !important;
+		width: 100% !important;
+	}
+}
+.cocalculator-habit-month-dialog {
+	max-width: 100%;
+	width: 100%;
+}
+.cocalculator-month-view {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 4px 8px 12px;
+	width: 100%;
+}
+.cocalculator-month-view:focus {
+	outline: none;
+}
+.month-view-header {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+}
+.month-view-nav {
+	width: min(100%, 28rem);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+}
+.month-view-nav > .button-vue { align-self: flex-end; }
+.month-view-selects {
+	display: grid;
+	flex: 1;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+.month-view-selects .v-select.select.vs--single .vs__selected {
+	padding-inline: 0;
+}
+@media (max-width: 480px) {
+	.month-view-nav, .month-view-selects { gap: var(--default-grid-baseline); }
+}
+@media (max-width: 380px) {
+	.month-view-selects { grid-template-columns: minmax(0, 1fr); }
+}
+.cocalculator-month-view .month-view-kpi-bar {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	margin: 2px 0 4px;
+	width: 100%;
+}
+.cocalculator-month-view .month-kpi-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 8px 12px;
+	border-radius: var(--border-radius-element, 8px);
+	background: color-mix(in srgb, var(--color-primary-element) 6%, var(--color-main-background));
+	border: 1px solid color-mix(in srgb, var(--color-primary-element) 18%, var(--color-border));
+	text-align: center;
+}
+.cocalculator-month-view .month-kpi-label {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--color-text-maxcontrast);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	margin-bottom: 2px;
+}
+.cocalculator-month-view .month-kpi-val {
+	font-size: 14.5px;
+	font-weight: 700;
+	color: var(--color-primary-element);
+	line-height: 1.3;
+}
+.cocalculator-month-view .month-kpi-sub {
+	font-size: 11px;
+	color: var(--color-text-maxcontrast);
+	margin-top: 1px;
+}
+.month-view-weekdays {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 4px;
+	text-align: center;
+	width: 100%;
+}
+.month-weekday-label {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--color-text-maxcontrast);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	padding: 4px 0;
+}
+.month-view-grid {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 4px;
+	width: 100%;
+}
+.month-cell {
+	min-height: 52px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	padding: 4px 2px;
+	border-radius: 6px;
+	background: transparent;
+	transition: background-color 120ms ease;
+	cursor: pointer;
+}
+.month-cell.is-empty {
+	cursor: default;
+}
+.month-cell.is-streak-met {
+	background: color-mix(in srgb, var(--color-primary-element) 11%, transparent);
+}
+.month-day-number {
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1;
+	color: var(--color-text-maxcontrast);
+}
+.month-day-number.is-today {
+	font-weight: 700;
+	color: var(--color-primary-element);
+}
+
+/* Checkbox styling inside month view modal */
+.cocalculator-habit-month-modal button.habit-day-check,
+.cocalculator-habit-month-modal .habit-day-check {
+	width: 30px;
+	height: 30px;
+	min-height: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 1.5px solid var(--color-border, rgba(127, 127, 127, 0.3));
+	border-radius: 6px;
+	background: var(--color-main-background) !important;
+	color: transparent;
+	cursor: pointer;
+	transition: all 120ms ease;
+	margin: 0;
+	padding: 0;
+}
+.cocalculator-habit-month-modal button.habit-day-check.is-checked,
+.cocalculator-habit-month-modal .habit-day-check.is-checked {
+	background: var(--color-primary-element) !important;
+	border-color: var(--color-primary-element);
+	color: var(--color-primary-element-text, #ffffff);
+}
+.cocalculator-habit-month-modal button.habit-day-check.is-checked .habit-check-icon,
+.cocalculator-habit-month-modal .habit-day-check.is-checked .habit-check-icon {
+	color: var(--color-primary-element-text, #ffffff);
+	fill: var(--color-primary-element-text, #ffffff);
+}
+.cocalculator-habit-month-modal button.habit-day-check.is-checked .habit-day-val,
+.cocalculator-habit-month-modal .habit-day-check.is-checked .habit-day-val {
+	color: var(--color-primary-element-text, #ffffff);
+}
+.cocalculator-habit-month-modal button.habit-day-check.is-today:not(.is-checked),
+.cocalculator-habit-month-modal .habit-day-check.is-today:not(.is-checked) {
+	background: color-mix(in srgb, var(--color-primary-element) 18%, var(--color-main-background, #ffffff)) !important;
+	border-color: color-mix(in srgb, var(--color-primary-element) 38%, var(--color-border, rgba(127, 127, 127, 0.4)));
+}
+.cocalculator-habit-month-modal .habit-day-check.is-future {
+	opacity: 0.85;
+}
+.cocalculator-habit-month-modal .habit-day-check.is-future:hover {
+	opacity: 1;
+}
+/* Keep the interaction ring visible on checked, current and streak days. */
+:is(#cocalculator-app, .cocalculator-habit-month-modal) button.habit-day-check:is(:hover, :focus-visible):not(:disabled) {
+	outline: var(--border-width-input-focused, 2px) solid var(--color-main-text) !important;
+	outline-offset: -2px;
+}
+.cocalculator-habit-month-modal .habit-day-val {
+	font-size: 11px;
+	font-weight: 600;
+	color: inherit;
+}
+
+#cocalculator-app .line-result.result-habit {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 16px;
+	font-weight: normal;
+	font-variant-numeric: tabular-nums;
+	color: var(--color-primary-element, var(--color-primary, #0082c9));
+}
+
+/* Habit Value Input Dialog */
+.cocalculator-habit-value-modal.modal-container,
+.cocalculator-habit-value-modal {
+	z-index: 10050 !important;
+}
+@media (min-width: 769px) {
+	.cocalculator-habit-value-modal .modal-container {
+		max-width: min(440px, calc(100vw - 32px)) !important;
+		width: 100% !important;
+	}
+}
+.cocalculator-habit-value-modal .dialog__name {
+	text-align: start !important;
+}
+.cocalculator-habit-value-modal .habit-value-modal-body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 4px 0 2px;
+}
+.cocalculator-habit-value-modal .habit-value-modal-header {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.cocalculator-habit-value-modal .habit-value-modal-date {
+	font-size: 14.5px;
+	font-weight: 700;
+	color: var(--color-main-text);
+}
+.cocalculator-habit-value-modal .habit-value-modal-tracker {
+	font-size: 12px;
+	color: var(--color-text-maxcontrast);
+}
+.cocalculator-habit-value-modal .habit-value-modal-quick-actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: -2px;
+	padding: 0;
+}
+.cocalculator-habit-value-modal .habit-value-quick-btn {
+	background: none;
+	border: none;
+	padding: 4px 8px;
+	border-radius: var(--border-radius-element, 6px);
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--color-primary-element);
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	text-decoration-color: transparent;
+	transition: all 120ms ease;
+	display: inline-flex;
+	align-items: center;
+	line-height: 1.4;
+}
+.cocalculator-habit-value-modal .habit-value-quick-btn:hover {
+	text-decoration-color: var(--color-primary-element);
+	background: color-mix(in srgb, var(--color-primary-element) 10%, transparent);
+}
+.cocalculator-habit-value-modal .habit-value-quick-btn:focus-visible {
+	outline: 2px solid var(--color-primary-element);
+	outline-offset: 1px;
+}
+.cocalculator-habit-value-modal .habit-value-quick-btn.is-danger {
+	color: var(--color-text-error, var(--color-error-text, #c90000));
+	margin-inline-start: auto;
+}
+.cocalculator-habit-value-modal .habit-value-quick-btn.is-danger:hover {
+	text-decoration-color: var(--color-text-error, var(--color-error-text, #c90000));
+	background: color-mix(in srgb, var(--color-text-error, var(--color-error-text, #c90000)) 10%, transparent);
+}
+.cocalculator-habit-value-modal .habit-value-quick-btn.is-danger:focus-visible {
+	outline: 2px solid var(--color-text-error, var(--color-error-text, #c90000));
+	outline-offset: 1px;
+}
+.cocalculator-habit-value-modal .modal-actions button {
+	white-space: nowrap !important;
+	min-width: 90px;
+}
+
+/* Habit Info / Help Modal */
+.habit-info-dialog-content [role='button']:focus-visible {
+	outline: 2px solid var(--color-primary-element);
+	outline-offset: 2px;
+}
+@media (min-width: 769px) {
+	.cocalculator-habit-info-modal .modal-container {
+		max-width: min(760px, calc(100vw - 32px)) !important;
+		width: 100% !important;
+	}
+}
+.habit-info-dialog-content {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 4px 8px 12px;
+	box-sizing: border-box;
+}
+.habit-info-table-wrap {
+	max-height: 380px;
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+.habit-info-table tbody tr {
+	cursor: pointer;
+}
+.habit-info-var-cell {
+	width: 30%;
+}
+.habit-info-val-cell {
+	width: 18%;
+}
+.habit-info-code {
+	position: relative;
+	display: inline-block;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+	font-family: var(--font-face-monospace, monospace);
+	cursor: pointer;
+}
+.habit-info-val-cell {
+	font-variant-numeric: tabular-nums;
+}
+.habit-info-desc-cell {
+	overflow-wrap: anywhere;
+}
+.habit-info-label {
+	display: inline;
+	font-weight: 600;
+	color: var(--color-main-text);
+	margin-inline-end: 4px;
+}
+.habit-info-desc {
+	display: inline;
+	color: var(--color-text-maxcontrast);
+}
+.habit-info-examples {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding-top: 2px;
+}
+.habit-info-examples-title {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--color-text-maxcontrast);
+}
+.habit-info-example-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.habit-example-code {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-width: 80px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 12px;
+	padding: 4px 12px;
+	border-radius: var(--border-radius-element, 8px);
+	background: var(--color-background-dark);
+	border: 1px solid var(--color-border);
+	color: var(--color-main-text);
+	cursor: pointer;
+	user-select: none;
+	overflow: hidden;
+	transition: all 120ms ease;
+}
+.habit-example-code:hover {
+	border-color: var(--color-primary-element);
+	color: var(--color-primary-element);
+	background: color-mix(in srgb, var(--color-primary-element) 8%, var(--color-background-dark));
+}
+
+/* Feedback badge overlay on copy */
+.habit-info-code::after,
+.habit-example-code::after {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: inherit;
+	background: color-mix(in srgb, var(--color-success, #2d7d46) 45%, #000);
+	color: #fff;
+	content: attr(data-feedback);
+	font-family: var(--font-face, sans-serif);
+	font-size: 11px;
+	font-weight: 650;
+	opacity: 0;
+	pointer-events: none;
+	transform: scale(.92);
+	transition: opacity 120ms ease, transform 120ms ease;
+	z-index: 2;
+}
+
+.habit-info-code.result-copied::after,
+.habit-example-code.result-copied::after {
+	opacity: 1;
+	transform: scale(1);
+}
+
+.habit-info-code.result-copied,
+.habit-example-code.result-copied {
+	background: color-mix(in srgb, var(--color-success, #2d7d46) 18%, transparent) !important;
+	box-shadow: inset 0 0 0 1px var(--color-success, #2d7d46) !important;
+}
+
+@media (max-width: 768px) {
+	.cocalculator-month-view {
+		padding: 0;
+	}
+	body.cocalculator-page .dialog__modal.cocalculator-habit-info-modal .dialog__content {
+		padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)) !important;
+	}
+	.habit-info-dialog-content {
+		gap: 12px;
+		padding: 0;
+	}
+	.habit-info-table-wrap {
+		max-height: none;
+	}
+	.habit-info-table :is(th, td) {
+		padding: 8px 6px;
+		vertical-align: top;
+	}
+	.habit-info-table :is(th, td):first-child {
+		padding-inline-start: 0;
+	}
+	.habit-info-table :is(th, td):last-child {
+		padding-inline-end: 0;
+	}
+	.habit-info-table thead th {
+		overflow-wrap: normal;
+		word-break: normal;
+	}
+	.habit-info-var-cell {
+		width: auto;
+	}
+	.habit-info-val-cell {
+		width: 1%;
+		white-space: nowrap;
+	}
+	.habit-info-code {
+		font-size: 13px;
+		overflow-wrap: break-word;
+	}
+	.habit-info-desc-cell {
+		font-size: 13px;
+		line-height: 1.4;
+		overflow-wrap: break-word;
+	}
+	.habit-info-example-chips {
+		gap: 6px;
+	}
+	.habit-example-code {
+		padding: 6px 10px;
+		justify-content: flex-start;
+		text-align: start;
+		overflow-wrap: anywhere;
+	}
+}

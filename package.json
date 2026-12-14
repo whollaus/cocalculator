@@ -1,0 +1,62 @@
+{
+  "name": "cocalculator",
+  "version": "1.0.0",
+  "description": "CoCalculator – calculations and notes for Nextcloud",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.0.0"
+  },
+  "scripts": {
+    "build": "webpack --config webpack.config.cjs --node-env production --progress",
+    "dev": "webpack --config webpack.config.cjs --node-env development --progress",
+    "watch": "webpack --config webpack.config.cjs --node-env development --progress --watch",
+    "test": "npm run test:unit && npm run test:php && npm run test:static-security && npm run test:frontend-smoke",
+    "test:integration:faults": "node --test tests/integration/network-faults.mjs",
+    "test:integration:local": "python3 tests/integration/beta-http.py && node --use-system-ca tests/integration/encrypted-clients.mjs",
+    "test:integration:large-library": "python3 tests/integration/large-library.py",
+    "test:unit": "node --test tests/*.test.js",
+    "test:php": "php tests/php/run.php && php tests/php/folders.php && php tests/php/currency-rates.php && php tests/php/favorites.php && php tests/php/tags.php",
+    "test:static-security": "php tests/static-security.php",
+    "test:frontend-smoke": "node tests/frontend-smoke.mjs",
+    "release:tar": "cd .. && ./cocalculator/scripts/tar-create.sh --exclude='*.map' --exclude='._*' --exclude='*/._*' --exclude='.DS_Store' --exclude='*/.DS_Store' -czf cocalculator.tar.gz cocalculator/appinfo cocalculator/css cocalculator/img cocalculator/js cocalculator/lib cocalculator/l10n cocalculator/templates cocalculator/composer.json cocalculator/CHANGELOG.md cocalculator/LICENSE",
+    "release:verify": "./scripts/verify-release-archive.sh",
+    "release": "npm run build && npm run release:tar && npm run release:verify",
+    "test:e2e": "node --use-system-ca tests/e2e/run.mjs"
+  },
+  "dependencies": {
+    "@codemirror/commands": "6.11.0",
+    "@codemirror/state": "6.7.4",
+    "@codemirror/view": "6.43.11",
+    "@floating-ui/dom": "1.8.0",
+    "@nextcloud/axios": "2.6.0",
+    "@nextcloud/dialogs": "7.4.1",
+    "@nextcloud/event-bus": "3.3.3",
+    "@nextcloud/files": "4.0.0",
+    "@nextcloud/l10n": "3.4.1",
+    "@nextcloud/router": "3.1.0",
+    "@nextcloud/vue": "9.8.2",
+    "decimal.js": "10.6.0",
+    "vue": "3.5.42",
+    "vue-material-design-icons": "5.3.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.0",
+    "@babel/preset-env": "^7.20.0",
+    "@nextcloud/webpack-vue-config": "^7.0.4",
+    "babel-loader": "^10.0.0",
+    "buffer": "^6.0.3",
+    "css-loader": "^7.1.4",
+    "mini-css-extract-plugin": "2.10.2",
+    "node-polyfill-webpack-plugin": "^4.0.0",
+    "playwright": "1.65.1",
+    "process": "^0.11.10",
+    "style-loader": "^4.0.0",
+    "vue-loader": "^17.0.0",
+    "webpack": "^5.80.0",
+    "webpack-cli": "^6.0.1"
+  },
+  "overrides": {
+    "dompurify": "3.4.18"
+  }
+}

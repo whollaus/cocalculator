@@ -1,0 +1,49 @@
+{
+  "format": "cocalculator",
+  "version": 12,
+  "engineVersion": 13,
+  "currencyRates": {},
+  "id": "00000000-0000-4000-8000-000000000001",
+  "title": "Sample estimate",
+  "icon": "page",
+  "color": null,
+  "updatedAt": "2000-01-01T00:00:00.000Z",
+  "settings": {
+    "formLocked": false,
+    "numberFormat": "de-AT",
+    "rounding": "half-away-from-zero",
+    "timezone": "UTC"
+  },
+  "layout": {
+    "type": "tree",
+    "root": {
+      "type": "area",
+      "containerId": "00000000-0000-4000-8000-000000000002"
+    }
+  },
+  "containers": [
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "alias": "c1",
+      "title": "",
+      "note": "Example calculation",
+      "color": null,
+      "showTotal": false,
+      "collapsed": false,
+      "text": "price = 25 EUR\nprice * 4\n0,1 + 0,2",
+      "lineIds": [
+        "00000000-0000-4000-8000-000000000003",
+        "00000000-0000-4000-8000-000000000004",
+        "00000000-0000-4000-8000-000000000005"
+      ],
+      "lineNotes": {},
+      "inlineNotes": {},
+      "lineColors": {},
+      "tableColors": {},
+      "tableBorders": {},
+      "tableWidths": {},
+      "timers": {},
+      "collapsedSections": {}
+    }
+  ]
+}

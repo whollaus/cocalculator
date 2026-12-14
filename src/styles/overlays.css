@@ -1,0 +1,162 @@
+#cocalculator-app,
+#cocalculator-app .cocalculator-content,
+#cocalculator-app .cocalculator-app-content {
+	min-height: 0;
+}
+
+#cocalculator-app .cocalculator-app-content,
+#cocalculator-app .app-content {
+	overscroll-behavior: contain;
+}
+
+body.cocalculator-page .toastify.dialogs > .toast-close {
+	margin-inline: auto 0;
+}
+
+/* floating-vue mounts auto-hide popovers at (0, 0) before computing placement.
+ * Its hidden state must outrank NcPopover's themed [aria-hidden=false] rule.
+ * Keep the element measurable until it has its anchor coordinates. */
+body.cocalculator-page .v-popper__popper.v-popper--theme-nc-popover-9:is(.v-popper__popper--hidden, [data-popper-placement=""]) {
+	visibility: hidden;
+	opacity: 0;
+	pointer-events: none;
+	transition: none;
+}
+
+/* Isolate modal backdrops and containers against Nextcloud background flicker on scroll. */
+body.cocalculator-page .modal-mask {
+	overflow: hidden;
+	overscroll-behavior: none;
+	isolation: isolate;
+}
+
+body.cocalculator-page .modal-mask .modal-wrapper {
+	overflow: hidden;
+	overscroll-behavior: none;
+}
+
+body.cocalculator-page .modal-mask .modal-wrapper .modal-container {
+	overflow: hidden;
+	overscroll-behavior: none;
+}
+
+body.cocalculator-page .modal-mask .modal-container__content,
+body.cocalculator-page .modal-mask .dialog__content,
+body.cocalculator-page .modal-mask .dialog__wrapper:not(.dialog__wrapper--collapsed) .dialog__navigation {
+	background-color: inherit;
+	overscroll-behavior: none;
+	transform: translateZ(0);
+	backface-visibility: hidden;
+}
+
+body.cocalculator-page .dialog__modal .modal-header {
+	pointer-events: none;
+}
+
+body.cocalculator-page .dialog__modal .dialog__name {
+	text-align: start !important;
+	padding-inline-end: var(--default-clickable-area, 44px);
+}
+
+body.cocalculator-page .dialog__modal .dialog__actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: calc(var(--default-grid-baseline, 4px) * 2);
+}
+
+body.cocalculator-page .dialog__modal .dialog__actions .cocalculator-dialog-destructive {
+	margin-inline-end: auto;
+}
+
+@media (max-width: 768px) {
+	body.cocalculator-page .modal-mask {
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		height: 100dvh;
+		background-color: var(--color-main-background);
+	}
+
+	body.cocalculator-page .modal-mask .modal-wrapper,
+	body.cocalculator-page .dialog__modal .modal-wrapper {
+		align-items: stretch;
+		justify-content: stretch;
+		width: 100%;
+		height: 100%;
+	}
+
+	body.cocalculator-page .modal-mask .modal-wrapper .modal-container,
+	body.cocalculator-page .dialog__modal .modal-wrapper .modal-container,
+	body.cocalculator-page .dialog__modal .modal-wrapper--small .modal-container {
+		position: fixed !important;
+		inset-inline: 0 !important;
+		top: var(--cocalculator-visual-viewport-top, 0px) !important;
+		bottom: auto !important;
+		width: 100% !important;
+		max-width: none !important;
+		height: var(--cocalculator-visual-viewport-height, 100dvh) !important;
+		max-height: none !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		border: 0 !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+	}
+
+	body.cocalculator-page .modal-mask .modal-wrapper .modal-container__content {
+		width: 100% !important;
+		max-width: none !important;
+		height: 100% !important;
+		max-height: none !important;
+	}
+
+	body.cocalculator-page .modal-mask .modal-wrapper .modal-container__close {
+		top: max(4px, env(safe-area-inset-top)) !important;
+		inset-inline-end: max(8px, env(safe-area-inset-right)) !important;
+		width: var(--default-clickable-area, 44px);
+		min-width: var(--default-clickable-area, 44px);
+		height: var(--default-clickable-area, 44px);
+		z-index: 2;
+	}
+
+	body.cocalculator-page .dialog__modal .dialog {
+		width: 100%;
+		max-width: none !important;
+		height: 100%;
+	}
+
+	body.cocalculator-page .dialog__modal .dialog__name {
+		flex: none;
+		display: flex;
+		align-items: center;
+		min-height: 52px;
+		margin: 0 !important;
+		padding-block: max(4px, env(safe-area-inset-top)) 4px !important;
+		padding-inline: max(16px, env(safe-area-inset-left)) calc(var(--default-clickable-area, 44px) + max(16px, env(safe-area-inset-right))) !important;
+		border-block-end: 1px solid var(--color-border);
+		background: var(--color-main-background);
+		font-size: 16px !important;
+		font-weight: 600 !important;
+		line-height: 1.3 !important;
+		text-align: start !important;
+	}
+
+	body.cocalculator-page .dialog__modal .dialog__content {
+		flex: 1 1 auto;
+		min-height: 0;
+		overflow-x: hidden;
+		overflow-y: auto;
+		padding-block: 12px 16px !important;
+		padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)) !important;
+	}
+
+	body.cocalculator-page .dialog__modal .dialog__actions:not(:empty) {
+		flex: none;
+		margin: 0 !important;
+		padding-block: 10px max(12px, env(safe-area-inset-bottom)) !important;
+		padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)) !important;
+		border-block-start: 1px solid var(--color-border);
+		background: var(--color-main-background);
+	}
+}

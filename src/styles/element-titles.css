@@ -1,0 +1,109 @@
+/* Captions use the settings labels' typography. The hidden text measures the
+   caption with the same metrics, including both painted layers of a bar. */
+#cocalculator-app :is(.element-title-editor input:not(:focus), .code-language:not(:focus),
+	.element-title-field > [aria-hidden="true"], .bar-title-measure, .bar-title-track-text, .bar-title-filled-text) {
+	font-family: var(--font-face, sans-serif);
+	font-size: var(--font-size, 15px);
+	font-weight: var(--font-weight-element, 500);
+}
+#cocalculator-app :is(.element-title-editor input:not(:focus), .code-language:not(:focus)) {
+	height: 32px !important;
+	max-height: none;
+	border-radius: var(--border-radius-element);
+	box-shadow: none;
+}
+#cocalculator-app :is(.element-title-editor input:not(:focus), .element-title-field > [aria-hidden="true"],
+	.bar-title-measure, .bar-title-track-text, .bar-title-filled-text) {
+	padding-inline: 8px;
+}
+/* Use the native table textarea's one-pixel ring for inline editing. Shadows
+   leave the position of the text, neighboring icons and grid tracks intact. */
+#cocalculator-app :is(button.code-preview, .area-tab-label) {
+	border-radius: var(--border-radius-element);
+}
+#cocalculator-app .area-tab-label {
+	padding-inline: 4px;
+	margin-inline: -4px;
+	line-height: 1.5;
+}
+@media (hover: hover) {
+	#cocalculator-app .sheet-view.is-editable :is(
+		.element-title-editor input:read-write,
+		.area-title-editable,
+		.area-tab-label,
+		.code-language:enabled,
+		button.code-preview,
+		.callout-text:read-write,
+		.counter-value:enabled,
+		.timer-total:enabled,
+		.inline-note-title:enabled,
+		.inline-input-value:read-write:not([aria-invalid="true"])
+	):hover:not(:focus) {
+		box-shadow: var(--cocalculator-edit-hover-ring);
+	}
+	/* Locked forms can still accept values. Keep their idle input border on hover. */
+	#cocalculator-app .sheet-view:not(.is-editable) .inline-input-content .inline-input-value:hover:not(:focus, [aria-invalid="true"]) {
+		box-shadow: inset 0 0 0 1px var(--input-border-color, var(--color-border-maxcontrast));
+	}
+	#cocalculator-app .sheet-view:not(.is-editable) :is(.table-cell-input, .variable-cell-input, .element-title-editor input):hover:not(:focus-visible) {
+		box-shadow: none;
+	}
+}
+
+/* Center the 32px caption inside the compact icon row. An auto-sized grid
+   track otherwise grows below its 28px container. */
+#cocalculator-app .element-title-field:not(:has(input:focus:not(:read-only))) {
+	grid-template-rows: minmax(0, 1fr);
+}
+/* Each widget keeps its compact caption until its Nextcloud text field is edited. */
+#cocalculator-app .element-title-field > .element-title-editor {
+	grid-area: 1 / 1;
+	contain: inline-size;
+	min-width: 0;
+	margin: 0;
+}
+
+#cocalculator-app .element-title-editor:not(:has(input:focus:not(:read-only))) .input-field__main-wrapper {
+	display: contents;
+}
+
+#cocalculator-app .element-title-editor:not(:has(input:focus:not(:read-only))) .input-field__label {
+	display: none;
+}
+
+#cocalculator-app .element-title-editor input:not(:focus)::placeholder {
+	opacity: 1;
+}
+
+#cocalculator-app .element-title-field:has(input:focus:not(:read-only)) {
+	height: auto;
+	min-width: min(7.5rem, 100%);
+	margin-block-start: calc(2 * var(--default-grid-baseline));
+}
+
+#cocalculator-app .element-title-editor:focus-within {
+	z-index: 3;
+}
+
+#cocalculator-app .element-title-editor input:focus:not(:read-only) {
+	width: 100%;
+	min-height: 0 !important;
+	max-height: none;
+	border-radius: var(--border-radius-element);
+	font-size: var(--default-font-size);
+	font-weight: normal;
+	line-height: normal;
+}
+
+#cocalculator-app .element-title-field.counter-title-field > .counter-title-measure {
+	display: block;
+}
+
+#cocalculator-app .bar-row-label:has(.element-title-editor input:focus:not(:read-only)) {
+	height: calc(var(--default-clickable-area) + 4 * var(--default-grid-baseline));
+	max-height: none;
+}
+
+#cocalculator-app .bar-row-label:has(.element-title-editor input:focus) {
+	overflow: visible;
+}

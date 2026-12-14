@@ -1,0 +1,278 @@
+/* Callout Widget */
+#cocalculator-app .cm-line.line-callout {
+	display: flex;
+	align-items: stretch;
+	padding-block: 4px;
+	line-height: normal;
+	cursor: default;
+	background: transparent;
+}
+#cocalculator-app .cm-line.line-callout::before {
+	content: none;
+}
+#cocalculator-app .cm-line.line-callout .cm-widgetBuffer {
+	order: 1;
+	flex: 0 0 0;
+	width: 0;
+	height: auto;
+	align-self: stretch;
+	margin: 0;
+	pointer-events: none;
+}
+#cocalculator-app .callout-widget {
+	order: 0;
+	display: block;
+	flex: 1 1 auto;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	margin-block: 0;
+	box-sizing: border-box;
+}
+#cocalculator-app .callout-row {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	box-sizing: border-box;
+	border-radius: var(--border-radius-element, 8px);
+	border-inline-start: 4px solid var(--palette-accent, #0b85d0);
+	background-color: color-mix(in srgb, var(--cocalculator-editor-base-background, var(--color-main-background)) 92%, var(--palette-accent, #0b85d0));
+	padding: 8px 12px;
+	transition: background-color 140ms ease, border-color 140ms ease;
+	position: relative;
+}
+#cocalculator-app .callout-row.is-quote {
+	border-radius: 0;
+	border-inline-start-width: 2px;
+	background-color: transparent;
+	padding: 4px 8px;
+}
+#cocalculator-app .callout-row.is-quote.row-color-gray {
+	border-inline-start-color: var(--color-border-maxcontrast);
+}
+#cocalculator-app .callout-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	min-height: 28px;
+	position: relative;
+}
+#cocalculator-app .callout-title-field {
+	display: inline-grid;
+	flex: 0 1 auto;
+	align-items: center;
+	min-width: 4ch;
+	max-width: min(60ch, 100%);
+	height: 28px;
+	min-height: 28px;
+	position: relative;
+}
+#cocalculator-app .callout-title-field > .callout-title-measure {
+	grid-area: 1 / 1;
+}
+#cocalculator-app .callout-title-measure {
+	visibility: hidden;
+	overflow: hidden;
+	box-sizing: border-box;
+	min-width: 0;
+	height: 28px;
+	padding: 0 8px;
+	white-space: pre;
+	font: inherit;
+	font-weight: 600;
+	font-size: 14px;
+	line-height: 28px;
+	pointer-events: none;
+}
+#cocalculator-app .callout-title {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+	height: 28px;
+	min-height: 0;
+	max-height: 28px;
+	margin: 0;
+	padding: 0 8px;
+	overflow: hidden;
+	border: 0;
+	border-radius: var(--border-radius-element, 8px);
+	background: transparent;
+	box-shadow: none;
+	color: var(--color-main-text);
+	font: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 28px;
+	outline: none;
+	cursor: pointer;
+}
+#cocalculator-app .callout-title:focus {
+	background: var(--color-main-background) !important;
+	box-shadow: none;
+	color: var(--color-main-text) !important;
+	caret-color: var(--color-main-text);
+	cursor: text;
+}
+#cocalculator-app .callout-title::placeholder {
+	color: var(--color-text-maxcontrast);
+	font-weight: normal;
+	opacity: 0.6;
+}
+#cocalculator-app .callout-title:focus::placeholder {
+	color: var(--color-text-maxcontrast);
+}
+#cocalculator-app .callout-tools {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	flex: 1 1 0;
+	flex-wrap: wrap;
+	min-width: 0;
+}
+#cocalculator-app .callout-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	flex: 0 0 auto;
+	width: 0;
+	min-width: 0;
+	margin-inline-end: -4px;
+	overflow: hidden;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 120ms ease;
+}
+#cocalculator-app .callout-row.is-focused .callout-actions,
+#cocalculator-app .callout-row:focus-within .callout-actions {
+	width: auto;
+	margin-inline-end: 0;
+	overflow: visible;
+	opacity: 1;
+	pointer-events: auto;
+}
+#cocalculator-app :is(.callout-fold-btn, .callout-color-btn, .callout-add-btn, .callout-paragraph-btn, .callout-delete-btn) {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 28px;
+	min-width: 28px;
+	max-width: 28px;
+	height: 28px;
+	min-height: 28px;
+	max-height: 28px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--border-radius-element, 8px);
+	background: transparent;
+	color: var(--color-main-text);
+	cursor: pointer;
+	transition: background-color 120ms ease, color 120ms ease;
+}
+#cocalculator-app :is(.callout-fold-btn, .callout-color-btn, .callout-add-btn, .callout-paragraph-btn, .callout-delete-btn):hover {
+	background: color-mix(in srgb, var(--color-primary-element) 14%, transparent);
+	color: var(--color-main-text);
+}
+#cocalculator-app :is(.callout-fold-btn, .callout-color-btn, .callout-add-btn, .callout-paragraph-btn, .callout-delete-btn):focus,
+#cocalculator-app :is(.callout-fold-btn, .callout-color-btn, .callout-add-btn, .callout-paragraph-btn, .callout-delete-btn):focus-visible {
+	outline: 2px solid var(--color-primary-element) !important;
+	outline-offset: -2px;
+	box-shadow: none !important;
+}
+#cocalculator-app .callout-color-wrap {
+	display: inline-flex;
+}
+#cocalculator-app .callout-color-picker {
+	position: absolute;
+	top: calc(100% + 4px);
+	inset-inline-start: 0;
+	z-index: 10;
+	display: flex;
+	flex-wrap: wrap;
+	box-sizing: border-box;
+	max-width: 100%;
+	gap: 4px;
+	padding: 4px;
+	border-radius: var(--border-radius-element, 8px);
+	background: var(--color-main-background);
+	border: 1px solid var(--color-border);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+#cocalculator-app .callout-color-swatch {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	--callout-swatch-size: 28px;
+	box-sizing: border-box;
+	flex: none;
+	width: var(--callout-swatch-size);
+	height: var(--callout-swatch-size);
+	min-width: 0;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border-radius: 4px;
+	border: 1px solid color-mix(in srgb, var(--color-border-dark) 60%, var(--palette-accent));
+	background: var(--palette-accent);
+	color: #fff;
+	cursor: pointer;
+}
+#cocalculator-app .callout-color-swatch:is(:hover, :focus-visible) {
+	outline: 2px solid var(--color-main-text);
+	outline-offset: 1px;
+}
+@media (pointer: coarse) {
+	#cocalculator-app .callout-color-swatch { --callout-swatch-size: 44px; }
+}
+#cocalculator-app .callout-body {
+	margin-top: 0;
+	padding: 0;
+	width: 100%;
+	box-sizing: border-box;
+}
+#cocalculator-app .callout-header + .callout-body {
+	margin-top: 8px;
+}
+#cocalculator-app .callout-text {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 28px;
+	padding: 8px 8px;
+	margin: 0;
+	border: 0;
+	border-radius: var(--border-radius-element, 8px);
+	background: transparent;
+	font: inherit;
+	font-size: 13.5px;
+	line-height: 1.5;
+	color: var(--color-main-text);
+	resize: none;
+	outline: none;
+	overflow-y: hidden;
+	box-shadow: none;
+}
+#cocalculator-app .callout-text:focus {
+	background: var(--color-main-background) !important;
+	color: var(--color-main-text) !important;
+	caret-color: var(--color-main-text);
+}
+#cocalculator-app .callout-text::placeholder {
+	color: var(--color-text-maxcontrast);
+	opacity: 0.6;
+}
+#cocalculator-app .callout-text:focus::placeholder {
+	color: var(--color-text-maxcontrast);
+}
+#cocalculator-app .line-callout-continuation,
+#cocalculator-app .gutter-callout-continuation {
+	display: none !important;
+	height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	overflow: hidden !important;
+}

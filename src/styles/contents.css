@@ -1,0 +1,323 @@
+/* Shared layout for the table of contents and variable blocks. */
+#cocalculator-app .cm-line:is(.line-toc, .line-variable-block) {
+	display: flex;
+	align-items: flex-start;
+	padding-block: 4px;
+	line-height: normal;
+	cursor: default;
+}
+#cocalculator-app .cm-line:is(.line-toc, .line-variable-block) .cm-widgetBuffer {
+	order: 1;
+	flex: 0 0 0;
+	width: 0;
+	height: auto;
+	align-self: stretch;
+	margin: 0;
+	pointer-events: none;
+}
+#cocalculator-app :is(.toc-widget, .variable-widget) {
+	order: 0;
+	display: block;
+	flex: 1 1 auto;
+	width: 100%;
+	min-width: 0;
+	line-height: normal;
+}
+#cocalculator-app :is(.cocalculator-toc-card, .variable-block) {
+	box-sizing: border-box;
+	border: 0;
+	background: transparent;
+	border-radius: var(--border-radius-element, 8px);
+	margin: 0;
+	width: 100%;
+	max-width: 680px;
+	box-shadow: none;
+	user-select: none;
+}
+#cocalculator-app .cocalculator-toc-card.is-collapsed {
+	padding: 8px 0;
+}
+#cocalculator-app .cocalculator-toc-card.is-collapsed .toc-header {
+	margin-bottom: 0;
+	padding-bottom: 0;
+	border-bottom: none;
+}
+#cocalculator-app :is(.toc-header, .variable-header) {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding-inline-end: 12px;
+	border-bottom: none;
+}
+#cocalculator-app .toc-icon,
+#cocalculator-app .toc-icon-btn {
+	flex: 0 0 28px;
+	width: 28px;
+	height: 28px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--color-primary-element);
+	margin-inline-start: -4px;
+}
+#cocalculator-app .toc-icon-btn {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--border-radius-element, 8px);
+	background: transparent;
+	cursor: pointer;
+}
+#cocalculator-app .toc-title-field {
+	display: inline-grid;
+	flex: 0 1 auto;
+	align-items: center;
+	min-width: 2ch;
+	max-width: min(48ch, 100%);
+	height: 28px;
+}
+#cocalculator-app .toc-title-field > * {
+	grid-area: 1 / 1;
+}
+#cocalculator-app .toc-title-measure {
+	visibility: hidden;
+	overflow: hidden;
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 0 4px;
+	white-space: pre;
+	font: inherit;
+	font-weight: 400;
+	line-height: 28px;
+}
+#cocalculator-app .toc-title {
+	box-sizing: border-box;
+	min-width: 0;
+	width: 100%;
+	max-width: 100%;
+	height: 28px;
+	min-height: 0;
+	max-height: 28px;
+	margin: 0;
+	padding: 0 4px;
+	border: 0;
+	border-radius: var(--border-radius-element, 8px);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-weight: 400;
+	line-height: 28px;
+	text-overflow: ellipsis;
+	box-shadow: none;
+	transition: background-color var(--animation-quick, 100ms) ease;
+}
+#cocalculator-app .toc-title:not(:read-only) {
+	cursor: pointer;
+}
+#cocalculator-app .toc-title:focus:not(:read-only) {
+	cursor: text;
+	background: var(--color-main-background);
+}
+/* The placeholder doubles as the default visible caption. */
+#cocalculator-app :is(.toc-title, .variable-title):is(:not(:focus), :read-only)::placeholder {
+	color: inherit;
+	font: inherit;
+}
+#cocalculator-app .toc-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	flex: 0 0 auto;
+	width: 0;
+	min-width: 0;
+	margin-inline-start: -4px;
+	overflow: hidden;
+	opacity: 0;
+	pointer-events: none;
+}
+#cocalculator-app .toc-title-field:focus-within ~ .toc-actions,
+#cocalculator-app .toc-actions:focus-within {
+	width: auto;
+	margin-inline-start: 0;
+	overflow: visible;
+	opacity: 1;
+	pointer-events: auto;
+}
+#cocalculator-app .toc-action-btn,
+#cocalculator-app :is(.toc-fold-btn, .variable-fold) {
+	display: inline-flex;
+	flex: 0 0 28px;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 28px;
+	min-width: 28px;
+	height: 28px;
+	min-height: 28px;
+	max-height: 28px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--border-radius-element, 8px);
+	background: transparent;
+	cursor: pointer;
+	color: var(--color-main-text);
+	transition: background-color var(--animation-quick, 100ms) ease, color var(--animation-quick, 100ms) ease;
+}
+#cocalculator-app .toc-fold-btn,
+#cocalculator-app .variable-fold {
+	margin-inline-start: auto;
+}
+#cocalculator-app .toc-action-btn:hover,
+#cocalculator-app :is(.toc-fold-btn, .variable-fold):hover {
+	background: color-mix(in srgb, var(--color-primary-element) 14%, transparent);
+	color: var(--color-main-text);
+}
+#cocalculator-app .toc-delete-btn:hover {
+	color: var(--color-error);
+	background: color-mix(in srgb, var(--color-error) 12%, transparent);
+}
+#cocalculator-app .toc-action-btn:focus,
+#cocalculator-app .toc-action-btn:focus-visible,
+#cocalculator-app :is(.toc-fold-btn, .variable-fold):focus,
+#cocalculator-app :is(.toc-fold-btn, .variable-fold):focus-visible {
+	outline: 2px solid var(--color-primary-element) !important;
+	outline-offset: -2px;
+	box-shadow: none;
+}
+#cocalculator-app .toc-empty {
+	font-size: 12px;
+	color: var(--color-text-maxcontrast);
+	padding: 8px 0;
+	font-style: italic;
+}
+#cocalculator-app .toc-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+#cocalculator-app .toc-list > li + li {
+	border-block-start: 1px solid var(--color-border);
+}
+#cocalculator-app .toc-item {
+	display: grid;
+	/* The header icon occupies 20px; its gap and the caption's inset are 8px each. */
+	grid-template-columns: 20px minmax(0, 1fr);
+	column-gap: 16px;
+	align-items: center;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: var(--default-clickable-area, 44px);
+	margin: 0;
+	padding: 4px 8px;
+	padding-inline-start: calc(var(--toc-depth) * 16px);
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: var(--color-main-text);
+	cursor: pointer;
+	font: inherit;
+	text-align: start;
+}
+#cocalculator-app .toc-item:hover,
+#cocalculator-app .toc-item:focus-visible {
+	background-color: var(--color-background-hover);
+}
+#cocalculator-app .toc-item:focus-visible {
+	outline: 2px solid var(--color-main-text);
+	outline-offset: -2px;
+}
+#cocalculator-app .toc-item-marker {
+	justify-self: center;
+	box-sizing: border-box;
+	inline-size: 4px;
+	block-size: 4px;
+	border: 1px solid currentColor;
+	background-color: currentColor;
+	color: var(--color-text-maxcontrast);
+}
+#cocalculator-app :is(.toc-level-1, .toc-level-2) .toc-item-marker {
+	inline-size: 8px;
+	block-size: 8px;
+	border-radius: 50%;
+}
+#cocalculator-app .toc-level-1 .toc-item-marker {
+	position: relative;
+	inset-inline-start: 1px;
+}
+#cocalculator-app .toc-level-2 .toc-item-marker {
+	background-color: transparent;
+}
+#cocalculator-app .toc-item-title {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+#cocalculator-app .toc-level-1 .toc-item-title {
+	font-weight: 500;
+}
+#cocalculator-app .toc-item-line {
+	display: none;
+	color: var(--color-text-maxcontrast);
+	font-size: var(--default-font-size);
+	font-weight: normal;
+	white-space: nowrap;
+}
+@media (hover: hover) {
+	#cocalculator-app .toc-item:hover {
+		grid-template-columns: 20px minmax(0, 1fr) max-content;
+	}
+	#cocalculator-app .toc-item:hover .toc-item-line {
+		display: inline;
+	}
+}
+
+@media (max-width: 768px) {
+	#cocalculator-app .toc-header {
+		gap: 4px;
+	}
+	#cocalculator-app .toc-content {
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: thin;
+		scrollbar-color: transparent transparent;
+	}
+	#cocalculator-app .toc-content::-webkit-scrollbar {
+		height: 6px;
+	}
+	#cocalculator-app .toc-content::-webkit-scrollbar-track {
+		background: transparent;
+	}
+	#cocalculator-app .toc-content::-webkit-scrollbar-thumb {
+		border-radius: var(--border-radius-pill, 999px);
+		background: transparent;
+		transition: background-color 150ms ease;
+	}
+	#cocalculator-app .cocalculator-toc-card:is(:hover, :focus-within) .toc-content {
+		scrollbar-color: var(--color-border-dark, var(--color-border)) transparent;
+	}
+	#cocalculator-app .cocalculator-toc-card:is(:hover, :focus-within) .toc-content::-webkit-scrollbar-thumb {
+		background: var(--color-border-dark, var(--color-border));
+	}
+	#cocalculator-app .toc-list {
+		width: max-content;
+		min-width: 100%;
+	}
+	#cocalculator-app .toc-item {
+		grid-template-columns: 20px max-content;
+		/* Match the mobile header's 4px gap and the title's 8px inset. */
+		column-gap: 12px;
+		width: 100%;
+		padding-inline-end: 12px;
+	}
+	#cocalculator-app .toc-item:hover {
+		grid-template-columns: 20px max-content max-content;
+	}
+	#cocalculator-app .toc-item-title {
+		overflow: visible;
+		text-overflow: clip;
+		white-space: nowrap;
+	}
+}
