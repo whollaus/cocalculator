@@ -2,7 +2,9 @@
 
 [English](../README.md) · **Deutsch**
 
-CoCalculator ist ein Notizbuch zum Rechnen in Nextcloud 35. Schreib eine Rechnung in eine Zeile und eine Notiz in die nächste. Das Ergebnis steht direkt neben der Formel. So können auch andere nachvollziehen, wie du auf einen Betrag kommst.
+**Der Notizblock, der mitrechnet.** Mit CoCalculator verbindest du Formeln, Tabellen, Diagramme und Notizen auf einem Blatt in Nextcloud 35. Speichere eine Kalkulation als Vorlage mit Eingabefeldern oder teile den fertigen Rechner mit deinem Team.
+
+Wie das funktioniert, zeigt das Angebot für eine Website. Du legst den Stundensatz einmal fest. Änderst du ihn, siehst du sofort die neuen Kosten für Design, Entwicklung und Tests. Auch Anzahlung und Restbetrag passen sich an. Direkt daneben steht, was im Preis enthalten ist, etwa zwei Korrekturrunden.
 
 ![Projektangebot mit einstellbarem Stundensatz, Kostenübersicht und Checkliste](../screenshots/estimate.jpg)
 
@@ -20,7 +22,9 @@ Weitere Beispiele und alle Blattelemente findest du in der [Funktionsübersicht]
 
 ## Ein Rechenblatt ausprobieren
 
-Öffne CoCalculator und gib für ein Angebot über vier Arbeitsstunden diese drei Zeilen ein.
+Wähle **Einstellungen → Beispielblätter → Beispielblätter hinzufügen** und öffne **02 Beispiel – Projektkalkulation & Formular**. Ändere die Stundenzahl und sieh dir an, wie sich die Kostenübersicht anpasst.
+
+Für ein eigenes Angebot über vier Arbeitsstunden genügen diese drei Zeilen in einem neuen Blatt.
 
 ```text
 arbeitsstunden = 4

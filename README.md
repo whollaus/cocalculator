@@ -2,7 +2,9 @@
 
 **English** · [Deutsch](docs/readme.de.md)
 
-CoCalculator is a notebook for calculations in Nextcloud 35. Write a calculation on one line and a note on the next. The result appears beside the formula, so anyone reading the sheet can see how you arrived at a figure.
+**A notepad that does the math.** CoCalculator brings formulas, tables, charts and notes together on one sheet in Nextcloud 35. Save a calculation as a template with input fields so you can reuse it or share a working calculator with your team.
+
+In the website estimate below, you set the hourly rate once. Change it and you’ll see the new cost of design, development and testing. The deposit and final payment update too. A note alongside the figures tells the client that the price includes two rounds of revisions.
 
 ![A project estimate with an editable hourly rate, a cost breakdown and a launch checklist](screenshots/estimate.jpg)
 
@@ -20,7 +22,9 @@ The [full feature list](FEATURES.md) includes worked examples and details for ea
 
 ## Try a sheet
 
-Open CoCalculator and enter these three lines to price a four-hour job.
+To explore a working estimate, go to **Settings → Example sheets → Add example sheets** and open **02 Example – Project Estimate & Form**. Change the hours and watch the cost breakdown update.
+
+To start from scratch, enter these three lines on a new sheet to price a four-hour job.
 
 ```text
 hoursWorked = 4
